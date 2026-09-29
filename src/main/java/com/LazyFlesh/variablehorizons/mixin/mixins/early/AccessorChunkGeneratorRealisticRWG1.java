@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 import rwg.world.ChunkGeneratorRealistic;
 
-@Mixin(ChunkGeneratorRealistic.class)
-public interface AccessorChunkGeneratorRealisticRWG1 {
+@Mixin(value = ChunkGeneratorRealistic.class, remap = false)
+public interface AccessorChunkGeneratorRealistic {
 
     @Accessor("villageGenerator")
     MapGenVillage getVillageGenerator();
