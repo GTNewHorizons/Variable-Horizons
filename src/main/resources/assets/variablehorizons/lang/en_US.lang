@@ -24,6 +24,7 @@ variants.NO_POLLUTION.name=Squeaky Clean
 variants.CHANCED_RECIPES.name=Chanced Recipes
 variants.CRIMSON_APOCALYPSE.name=Crimson Apocalypse
 variants.WIRELESS.name=Wireless Power
+variants.RECURSION_SQUARED.name=Recursion²
 
 #Variant descriptions
 #Full Variants
@@ -51,6 +52,7 @@ variants.CHANCED_RECIPES.desc=Let's go gambling! This variant allows you to mult
 variants.CRIMSON_APOCALYPSE.desc=The Blood Moon is rising... and with it, hordes of powerful monsters. This variant empowers mobs in multiple ways, more mob variants, more infernals, more health, more damage and more spawns. Oh, and every night is a Blood Moon, in every dimension with a day/night cycle. Good Luck!
 variants.WIRELESS.desc=Cables, Wires, lasers, none of these annoyances will bind you any longer. This variant makes wireless energy hatches and covers as cheap as regular energy hatches, making them accessible right away! Additionally, all lasers and dynamos are wireless by default, no cables needed there either.
 variants.ALTERED_PRICING.desc=Feel like the amount of materials needed to get anywhere is too high? Or... too low? This variant can help fix that. The price of all machine components, circuits, hulls, heating coils and some other things are multiplied by the cost multiplier below. You can also select what should or should not be affected. Make sure to check out the brand new Manufacturing Table for all your crafting needs!
+variants.RECURSION_SQUARED.desc=Motors inside motors inside motors... This variant makes a lot of tiered recipes require their predecessors. Need an EV field gen? Better get the LV, MV and HV version going as well! 
 
 #Variant GUI buttons
 variantgui.header=Pack Variants
