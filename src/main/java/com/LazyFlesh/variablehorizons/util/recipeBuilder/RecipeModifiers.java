@@ -52,6 +52,9 @@ public final class RecipeModifiers {
         // new draft each time, so modifiers never accumulate
         Registrable draft = BASE.get(id)
             .get();
+        if (!draft.shouldRegister()) {
+            return null;
+        }
         List<Entry> list = new ArrayList<>(MODIFIERS.getOrDefault(id, Collections.emptyList()));
         list.removeIf(e -> !active.contains(e.source));
         list.sort(Comparator.comparing(e -> e.phase)); // registration order is kept within a phase
@@ -63,7 +66,14 @@ public final class RecipeModifiers {
 
     public static void registerAll(Set<VariantNames> active) {
         for (String id : BASE.keySet()) {
-            resolve(id, active).register();
+            try {
+                Registrable reg = resolve(id, active);
+                if (reg != null) {
+                    reg.register();
+                }
+            } catch (RuntimeException e) {
+                throw new IllegalStateException("Recipe '" + id + "': " + e.getMessage(), e);
+            }
         }
     }
 }

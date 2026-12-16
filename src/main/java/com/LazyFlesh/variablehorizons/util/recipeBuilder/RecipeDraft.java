@@ -1,6 +1,7 @@
 package com.LazyFlesh.variablehorizons.util.recipeBuilder;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.LazyFlesh.variablehorizons.util.recipeBuilder.Ingredients.Kinds;
+import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 import gregtech.api.enums.GTValues;
 import gregtech.api.interfaces.IRecipeMap;
@@ -31,6 +33,7 @@ public final class RecipeDraft implements Registrable {
     private int duration;
     private long eut;
     private double balance = 1d;
+    private String[] requiredVariants = new String[0];
 
     private RecipeDraft(IRecipeMap map) {
         this.map = map;
@@ -40,7 +43,18 @@ public final class RecipeDraft implements Registrable {
         return new RecipeDraft(map);
     }
 
-    // builder side
+    public RecipeDraft requireVariants(VariantNames... variants) {
+        this.requiredVariants = Arrays.stream(variants)
+            .map(v -> v.id)
+            .toArray(String[]::new);
+        return this;
+    }
+
+    @Override
+    public boolean shouldRegister() {
+        return requiredVariants.length == 0 || VariantNames.activeContains(requiredVariants);
+    }
+
     public RecipeDraft itemInputs(Object... stacks) {
         for (Object stack : stacks) {
             itemIn.add(stack);
