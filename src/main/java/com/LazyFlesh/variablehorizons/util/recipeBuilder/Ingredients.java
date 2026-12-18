@@ -358,6 +358,10 @@ public final class Ingredients<T> {
         return false;
     }
 
+    public int size() {
+        return list.size();
+    }
+
     interface Kind<T> {
 
         boolean same(T a, T b);
