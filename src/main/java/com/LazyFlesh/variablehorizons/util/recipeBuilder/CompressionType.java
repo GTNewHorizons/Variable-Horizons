@@ -46,7 +46,8 @@ public enum CompressionType {
         OrePrefixes.gem,
         OrePrefixes.gemFlawless,
         OrePrefixes.gemExquisite)),
-    CIRCUIT(Collections.singletonList(OrePrefixes.circuit));
+    CIRCUIT(Collections.singletonList(OrePrefixes.circuit)),
+    BLOCK(Arrays.asList(OrePrefixes.frameGt, OrePrefixes.block));
 
     public List<OrePrefixes> oredicts;
 
