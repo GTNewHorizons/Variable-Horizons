@@ -5,7 +5,6 @@ import static com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.RecipeLoa
 import static com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.RecipeLoader.miscCostMultiplier;
 import static com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.RecipeLoader.partCostMultiplier;
 import static gregtech.api.enums.Mods.IndustrialCraft2;
-import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -20,7 +19,6 @@ import bartworks.system.material.CircuitGeneration.CircuitWraps;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
-import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
@@ -1164,9 +1162,7 @@ public class ManufacturingTable implements Runnable {
                     GTOreDictUnificator.get(OrePrefixes.plate, Materials.Tin, 4L),
                     GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Tin, 1L),
                     GTUtility.getIntegratedCircuit(12))
-                .itemOutputs(ItemList.Casing_Item_Pipe_Tin.get(1))
-                .duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV));
+                .itemOutputs(ItemList.Casing_Item_Pipe_Tin.get(1)));
 
         RecipeModifiers.modify("manufacturing/pipe_casing_tin", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier);
@@ -1182,9 +1178,7 @@ public class ManufacturingTable implements Runnable {
                     GTOreDictUnificator.get(OrePrefixes.plate, Materials.Brass, 4L),
                     GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Brass, 1L),
                     GTUtility.getIntegratedCircuit(12))
-                .itemOutputs(ItemList.Casing_Item_Pipe_Brass.get(1))
-                .duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV));
+                .itemOutputs(ItemList.Casing_Item_Pipe_Brass.get(1)));
 
         RecipeModifiers
             .modify("manufacturing/pipe_casing_brass", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
@@ -1201,9 +1195,7 @@ public class ManufacturingTable implements Runnable {
                     GTOreDictUnificator.get(OrePrefixes.plate, Materials.Bronze, 4L),
                     GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Bronze, 1L),
                     GTUtility.getIntegratedCircuit(12))
-                .itemOutputs(ItemList.Casing_Pipe_Bronze.get(1))
-                .duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV));
+                .itemOutputs(ItemList.Casing_Pipe_Bronze.get(1)));
 
         RecipeModifiers
             .modify("manufacturing/pipe_casing_bronze", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
@@ -1220,9 +1212,7 @@ public class ManufacturingTable implements Runnable {
                     GTOreDictUnificator.get(OrePrefixes.plate, Materials.Steel, 4L),
                     GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Steel, 1L),
                     GTUtility.getIntegratedCircuit(12))
-                .itemOutputs(ItemList.Casing_Pipe_Steel.get(1))
-                .duration(5 * SECONDS)
-                .eut(TierEU.RECIPE_LV));
+                .itemOutputs(ItemList.Casing_Pipe_Steel.get(1)));
 
         RecipeModifiers
             .modify("manufacturing/pipe_casing_steel", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
