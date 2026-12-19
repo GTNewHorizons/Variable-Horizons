@@ -6,9 +6,10 @@ import java.util.List;
 import java.util.function.IntUnaryOperator;
 import java.util.function.LongUnaryOperator;
 
-import com.LazyFlesh.variablehorizons.variants.VariantNames;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
+
+import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 import gregtech.api.objects.OreDictItemStack;
 import tectech.recipe.TTRecipeAdder;
