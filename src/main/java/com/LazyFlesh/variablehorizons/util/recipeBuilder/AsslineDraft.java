@@ -1,10 +1,12 @@
 package com.LazyFlesh.variablehorizons.util.recipeBuilder;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.IntUnaryOperator;
 import java.util.function.LongUnaryOperator;
 
+import com.LazyFlesh.variablehorizons.variants.VariantNames;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -25,11 +27,54 @@ public class AsslineDraft implements Registrable {
     private int duration;
     private int eut;
     private double balance = 1d;
+    private String[] requiredVariants = new String[0];
 
     private AsslineDraft() {}
 
     public static AsslineDraft of() {
         return new AsslineDraft();
+    }
+
+    public static AsslineDraft fromSnapshot(ItemStack researchItem, long totalComputation, long computationPerSec,
+        int researchEut, int researchAmperage, Object[] inputs, FluidStack[] fluidInputs, ItemStack output,
+        int duration, int eut) {
+        AsslineDraft draft = new AsslineDraft();
+        draft.researchItem = researchItem;
+        draft.totalComputation = totalComputation;
+        draft.computationPerSec = computationPerSec;
+        draft.researchEut = researchEut;
+        draft.researchAmperage = researchAmperage;
+        draft.duration = duration;
+        draft.eut = eut;
+
+        if (inputs != null) {
+            for (Object input : inputs) {
+                if (input != null) {
+                    draft.itemIn.add(normalizeInput(input));
+                }
+            }
+        }
+        if (fluidInputs != null) {
+            for (FluidStack fluid : fluidInputs) {
+                if (fluid != null) {
+                    draft.fluidIn.add(fluid);
+                }
+            }
+        }
+        if (output != null) {
+            draft.itemOut.add(output);
+        }
+        return draft;
+    }
+
+    private static Object normalizeInput(Object object) {
+        if (object instanceof Object[]arr && !(object instanceof ItemStack[])
+            && arr.length >= 2
+            && arr[0] instanceof String oreName
+            && arr[1] instanceof Number amount) {
+            return new OreDictItemStack(oreName, amount.intValue());
+        }
+        return object;
     }
 
     // builder side
@@ -41,6 +86,18 @@ public class AsslineDraft implements Registrable {
         this.researchEut = researchEut;
         this.researchAmperage = researchAmperage;
         return this;
+    }
+
+    public AsslineDraft requireVariants(VariantNames... variants) {
+        this.requiredVariants = Arrays.stream(variants)
+            .map(v -> v.id)
+            .toArray(String[]::new);
+        return this;
+    }
+
+    @Override
+    public boolean shouldRegister() {
+        return requiredVariants.length == 0 || VariantNames.activeContains(requiredVariants);
     }
 
     public AsslineDraft itemInputs(Object... stacks) {
