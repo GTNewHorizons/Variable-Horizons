@@ -934,6 +934,15 @@ public class ManufacturingTable implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modify(
+            "manufacturing/bricked_bronze_hull",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_Bronze.get(1L));
+            });
+
         RecipeModifiers.defineBase(
             "manufacturing/steel_hull",
             () -> RecipeDraft.of(manufacturingTableRecipes)
@@ -948,6 +957,15 @@ public class ManufacturingTable implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "manufacturing/steel_hull",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_Bronze_Bricks.get(1L));
+            });
 
         RecipeModifiers.defineBase(
             "manufacturing/bricked_cast_iron_hull",
@@ -966,6 +984,15 @@ public class ManufacturingTable implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modify(
+            "manufacturing/bricked_cast_iron_hull",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_HP.get(1L));
+            });
+
         RecipeModifiers.defineBase(
             "manufacturing/ulv_casing",
             () -> RecipeDraft.of(manufacturingTableRecipes)
@@ -980,6 +1007,15 @@ public class ManufacturingTable implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "manufacturing/ulv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_HP_Bricks.get(1L));
+            });
 
         RecipeModifiers.defineBase(
             "manufacturing/ulv_hull",
@@ -1013,6 +1049,15 @@ public class ManufacturingTable implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "manufacturing/lv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_ULV.get(1L));
+            });
+
         RecipeModifiers.defineBase(
             "manufacturing/lv_hull",
             () -> RecipeDraft.of(manufacturingTableRecipes)
@@ -1044,6 +1089,15 @@ public class ManufacturingTable implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "manufacturing/mv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_LV.get(1L));
+            });
 
         RecipeModifiers.defineBase(
             "manufacturing/mv_hull",
@@ -1077,6 +1131,15 @@ public class ManufacturingTable implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "manufacturing/hv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_MV.get(1L));
+            });
+
         RecipeModifiers.defineBase(
             "manufacturing/hv_hull",
             () -> RecipeDraft.of(manufacturingTableRecipes)
@@ -1109,6 +1172,15 @@ public class ManufacturingTable implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "manufacturing/ev_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_HV.get(1L));
+            });
+
         RecipeModifiers.defineBase(
             "manufacturing/ev_hull",
             () -> RecipeDraft.of(manufacturingTableRecipes)
@@ -1140,6 +1212,15 @@ public class ManufacturingTable implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "manufacturing/iv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_EV.get(1L));
+            });
 
         RecipeModifiers.defineBase(
             "manufacturing/iv_hull",

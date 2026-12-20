@@ -385,11 +385,29 @@ public class Assembler implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/bricked_bronze_hull",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_Bronze.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/steel_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier);
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/steel_hull",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_Bronze_Bricks.get(1L));
+            });
 
         RecipeModifiers
             .modify("assembler/bricked_cast_iron_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
@@ -398,17 +416,44 @@ public class Assembler implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modify(
+            "assembler/bricked_cast_iron_hull",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_HP.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/ulv_casing", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier);
             d.itemIn()
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/ulv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_HP_Bricks.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/ulv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_ULV.get(1));
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/lv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_ULV.get(1L));
+            });
 
         RecipeModifiers.modify("assembler/lv_casing", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier);
@@ -428,6 +473,15 @@ public class Assembler implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/mv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_LV.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/mv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_MV.get(1));
             d.itemIn()
@@ -439,6 +493,15 @@ public class Assembler implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/hv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_MV.get(1L));
+            });
 
         RecipeModifiers.modify("assembler/hv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_HV.get(1));
@@ -452,6 +515,15 @@ public class Assembler implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/ev_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_HV.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/ev_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_EV.get(1));
             d.itemIn()
@@ -463,6 +535,15 @@ public class Assembler implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/iv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_EV.get(1L));
+            });
 
         RecipeModifiers.modify("assembler/iv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_IV.get(1));
@@ -476,6 +557,15 @@ public class Assembler implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/luv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_IV.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/luv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_LuV.get(1));
             d.itemIn()
@@ -487,6 +577,15 @@ public class Assembler implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/zpm_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_LuV.get(1L));
+            });
 
         RecipeModifiers.modify("assembler/zpm_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_ZPM.get(1));
@@ -500,6 +599,15 @@ public class Assembler implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/uv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_ZPM.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/uv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_UV.get(1));
             d.itemIn()
@@ -511,6 +619,15 @@ public class Assembler implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/uhv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_UV.get(1L));
+            });
 
         RecipeModifiers.modify("assembler/uhv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_UHV.get(1));
@@ -524,6 +641,15 @@ public class Assembler implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/uev_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_UHV.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/uev_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_UEV.get(1));
             d.itemIn()
@@ -535,6 +661,15 @@ public class Assembler implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/uiv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_UEV.get(1L));
+            });
 
         RecipeModifiers.modify("assembler/uiv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_UIV.get(1));
@@ -548,6 +683,15 @@ public class Assembler implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assembler/umv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_UIV.get(1L));
+            });
+
         RecipeModifiers.modify("assembler/umv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_UMV.get(1));
             d.itemIn()
@@ -559,6 +703,15 @@ public class Assembler implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assembler/uxv_casing",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hull_UMV.get(1L));
+            });
 
         RecipeModifiers.modify("assembler/uxv_hull", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(miscCostMultiplier, ItemList.Casing_UXV.get(1));
