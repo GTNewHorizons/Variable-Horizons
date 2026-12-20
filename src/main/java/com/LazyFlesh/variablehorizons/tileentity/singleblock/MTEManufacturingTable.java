@@ -244,15 +244,5 @@ public class MTEManufacturingTable extends MTEBasicMachine {
                         .verticalCenter()
                         .rightRel(0.0F));
         }
-
-        @Override
-        protected int getBasePanelHeight() {
-            return super.getBasePanelHeight() + 18 * 2;
-        }
-
-        @Override
-        protected int getBasePanelWidth() {
-            return super.getBasePanelWidth() + 18;
-        }
     }
 }
