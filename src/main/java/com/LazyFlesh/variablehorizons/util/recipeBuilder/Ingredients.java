@@ -358,6 +358,10 @@ public final class Ingredients<T> {
         return false;
     }
 
+    public int size() {
+        return list.size();
+    }
+
     interface Kind<T> {
 
         boolean same(T a, T b);
@@ -495,8 +499,8 @@ public final class Ingredients<T> {
             }
 
             public Object condense(Object stack) {
-                if (stack instanceof ItemStack) {
-                    return randomUtil.compressItems((ItemStack) stack);
+                if (stack instanceof ItemStack item) {
+                    return randomUtil.compressItems(item);
                 }
                 if (stack instanceof ItemStack[]src) {
                     ItemStack[] out = new ItemStack[src.length];
@@ -506,21 +510,28 @@ public final class Ingredients<T> {
                     return out;
                 }
 
+                if (stack instanceof OreDictItemStack ods) {
+                    return condenseOreDict(ods.mOreName, ods.mAmount, stack);
+                }
+
                 if (isOreDictArray(stack)) {
                     Object[] stacks = (Object[]) stack;
-                    int amount = (int) stacks[1];
-                    ItemStack[] out = sortStacks(stacks[0], amount);
-
-                    if (out != null) {
-                        for (int i = 0; i < out.length; i++) {
-                            out[i] = randomUtil.compressItems(out[i]);
-                        }
-                        return out;
-                    }
-                    return stack;
+                    int amount = ((Number) stacks[1]).intValue();
+                    return condenseOreDict(stacks[0], amount, stack);
                 }
 
                 return stack;
+            }
+
+            private Object condenseOreDict(Object oreKey, int amount, Object fallback) {
+                ItemStack[] out = sortStacks(oreKey, amount);
+                if (out == null) {
+                    return fallback;
+                }
+                for (int i = 0; i < out.length; i++) {
+                    out[i] = randomUtil.compressItems(out[i]);
+                }
+                return out;
             }
 
         };
