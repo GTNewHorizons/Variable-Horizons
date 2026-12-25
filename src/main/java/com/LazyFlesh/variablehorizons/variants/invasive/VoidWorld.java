@@ -11,6 +11,7 @@ public class VoidWorld extends VariantLoader {
     public void loadVariant(VariantNames... activeVariants) {
         VariantNames.VOID_WORLD.hasLoaded = true;
         Gregtech.general.oreveinPercentage = 0;
+        Gregtech.general.oreveinAttempts = 0;
     }
 
     @Override

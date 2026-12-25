@@ -34,6 +34,7 @@ import gregtech.api.enums.GTValues;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.TierEU;
 import gregtech.api.util.GTModHandler;
+import gregtech.common.config.Gregtech;
 
 public class VoidIsland extends VariantLoader {
 
@@ -101,6 +102,7 @@ public class VoidIsland extends VariantLoader {
                 .worldServerForDimension(GeneralConfig.startingDimID);
             DimensionDef.getDefForWorld(dim)
                 .setOreVeinChance(0);
+            Gregtech.general.oreveinAttempts = 4;
         }
 
     }
