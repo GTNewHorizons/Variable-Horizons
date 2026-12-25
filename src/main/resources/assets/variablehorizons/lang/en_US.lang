@@ -4,6 +4,7 @@ variants.NORMAL.name=Base Pack
 variants.GARDEN_OF_GRIND.name=Garden of Grind
 variants.DIMLOCKED.name=Dimlocked
 variants.SKYBLOCK.name=Skyblock
+variants.ARCADE.name=Arcade Mode
 
 #Sub-Variants
 variants.NO_RECIPE_ADDITIONS.name=No Recipe Additions
@@ -16,13 +17,13 @@ variants.ALTERED_EFFICIENCY.name=Altered Machine Efficiency
 variants.INFINITE_POWER.name=Infinite Power
 variants.CUSTOM_DIM_START.name=Custom Starting Dimension
 variants.SUPERFLAT.name=Superflat
-variants.EXPENSIVE_MODE.name=Expensive Mode
-variants.CHEAP_MODE.name=Cheap Mode
+variants.ALTERED_PRICING.name=Altered Pricing
 variants.MONOBLOCK.name=Monoblock
 variants.SKYGRID.name=Skygrid
 variants.NO_POLLUTION.name=Squeaky Clean
 variants.CHANCED_RECIPES.name=Chanced Recipes
 variants.CRIMSON_APOCALYPSE.name=Crimson Apocalypse
+variants.WIRELESS.name=Wireless Power
 
 #Variant descriptions
 #Full Variants
@@ -30,6 +31,7 @@ variants.NORMAL.desc=The base GTNH experience without any changes. You cannot tu
 variants.GARDEN_OF_GRIND.desc=A variant that makes one, singular change: removing all world gen, turning all dimensions into void. Good luck, and... well, I would say don't die, but you don't have much of a choice in the matter.
 variants.DIMLOCKED.desc=As the name implies, this variant locks you to a specific dimension which you cannot leave. You will spawn and respawn in that dimension and have to deal with all the challenges that present themselves from not having access to the intended progression path. You can specify the dimension ID you want this variant to lock you to, some examples include the Nether (-1), the End (1) and Ross128B (64). A full list of dimension IDs can be found on the GTNH wiki. All Dimlocks outside of a dimension that has a required resource will have alternative sources for that resource, i.e. chaos shards if not in the End, Nether Air if not in the Nether, etc. 
 variants.SKYBLOCK.desc=Garden of Grind, but with less emphasis on the grind. This variant provides an all void dims skyblock alternative to the base pack with proper tools for resource generation and progression, and a nice little starting island so you dont have to fall into the void 400 times. You even get a tree, hurray!
+variants.ARCADE.desc=What if GTNH was the opposite of grindy? This variant gives you access to infinite copies of any item you have acquired. Additionally, wireless energy is infinite and wireless energy hatches and covers are easy to make. You also start with a set of infinity armor, a super powerful gregtech drill and an electric prospector, so no need to waste time searching for ores or dealing with mobs either. Make sure to duplicate your creative drawer upgrades by hoppering one into a drawer!
 
 #Sub-Variants
 variants.NO_RECIPE_ADDITIONS.desc=If you see this, something went wrong.
@@ -39,7 +41,7 @@ variants.NO_ROCKET.desc=One of the most popular challenge runs, No Rocket is wha
 variants.NO_QUEST_REWARDS.desc=Rather self explanatory, you will not be able to receive aid from the quest gods, as all quest rewards are disabled.
 variants.ALTERED_TIME.desc=Alter time with this variant, either lengthening or shortening all recipe times. The number you enter in the textbox is the multiplier that will be applied to recipes, use a number >1 if you want recipes to take longer, and <1 if you want them to be shorter. 0 makes all recipes 1 tick long.
 variants.ALTERED_EFFICIENCY.desc=Alter the laws of energy conservation with this variant, either increasing or decreasing generator efficiencies across the board. The number you enter in the textbox is the multiplier that will be applied to generators, use a number >1 if you want generators to generate more power, and <1 if you want them to generate less.
-variants.INFINITE_POWER.desc=INFINITE POWER! This variant fills your wireless network to a number so large that you will never be able to deplete it. Also, in order to be able to use that power, all energy hatches are now wireless! Rejoice in your wealth of unlimited energy!
+variants.INFINITE_POWER.desc=INFINITE POWER! This variant fills your wireless network to a number so large that you will never be able to deplete it. Also, the debug generator now has a recipe! Rejoice in your wealth of unlimited energy!
 variants.CUSTOM_DIM_START.desc=This variant allows you to choose a starting dimension in which you are going to spawn and respawn, but there is nothing preventing you from leaving. You can specify the dimension ID you want this variant to start you in, some examples include the Nether (-1), the End (1) and Ross128B (64). A full list of dimension IDs can be found on the GTNH wiki.
 variants.SUPERFLAT.desc=4 layers thick flat terrain awaits you in this variant. All dimensions are now superflat, with each dimension having its own unique block layers. By default, this variant will disable all types of chunk population, meaning your world will be barren of foliage and structures, but you can enable this using the checkbox below. Similarly, all biomes are plains by default, unless biome diversity is enabled. Villages will always generate, regardless of the setting chosen.
 variants.MONOBLOCK.desc=Monoblock meaning one block. THE one block your whole world will be made of. Terrain will generate as usual, but it will all be replaced by the one chosen block type. You can choose any block you wish by entering its identifier as follows: modID:blockname:meta . §4WARNING: This variant can cause performance issues and crashes depending on the block chosen.
@@ -47,6 +49,8 @@ variants.SKYGRID.desc=Enter the matrix... of blocks. All terrain has been replac
 variants.NO_POLLUTION.desc=Tired of all the filth your machines are producing? Of the acid rain and the constant smog? Well, time to clean all that up. This variant disables GT pollution mechanics entirely, even works without a restart.
 variants.CHANCED_RECIPES.desc=Let's go gambling! This variant allows you to multiply all fluid/item input/output chances by a factor x between 0 and 1. Chanced inputs will only be consumed x% of the time and chanced outputs will only be produced x% of the time. You can also randomize these chances for every recipe, this is based on your world seed.
 variants.CRIMSON_APOCALYPSE.desc=The Blood Moon is rising... and with it, hordes of powerful monsters. This variant empowers mobs in multiple ways, more mob variants, more infernals, more health, more damage and more spawns. Oh, and every night is a Blood Moon, in every dimension with a day/night cycle. Good Luck!
+variants.WIRELESS.desc=Cables, Wires, lasers, none of these annoyances will bind you any longer. This variant makes wireless energy hatches and covers as cheap as regular energy hatches, making them accessible right away! Additionally, all lasers and dynamos are wireless by default, no cables needed there either.
+variants.ALTERED_PRICING.desc=Feel like the amount of materials needed to get anywhere is too high? Or... too low? This variant can help fix that. The price of all machine components, circuits, hulls, heating coils and some other things are multiplied by the cost multiplier below. You can also select what should or should not be affected. Make sure to check out the brand new Manufacturing Table for all your crafting needs!
 
 #Variant GUI buttons
 variantgui.header=Pack Variants
@@ -61,6 +65,9 @@ variantgui.voidisland.chest=Enable starting chest
 variantgui.chancedrecipes.randominputs=Randomize recipe input consumption chances
 variantgui.chancedrecipes.randomoutputs=Randomize recipe output production chances
 variantgui.crimsonapocalypse.tint=Enable red tinted lighting during a Blood Moon
+variantgui.alteredpricing.parts=Alter tiered machine component pricing
+variantgui.alteredpricing.circuits=Alter tiered circuit pricing
+variantgui.alteredpricing.misc=Alter misc. item pricing
 
 variantgui.presets.preset=Preset
 variantgui.presets.customdimstart.0=Default
@@ -94,6 +101,7 @@ variantgui.crimsonapocalypse.mobhealth.tooltip=Enter mob health multiplier
 variantgui.crimsonapocalypse.mobmelee.tooltip=Enter mob damage multiplier
 variantgui.crimsonapocalypse.mobcap.tooltip=Enter Blood Moon mobcap multiplier
 variantgui.crimsonapocalypse.infernaldifficulty.tooltip=Enter infernal mob difficulty level, from 0 (default) to 3 (hell)
+variantgui.alteredpricing.multiplier.tooltip=Enter part cost multiplier
 
 #Variant GUI labels
 variantgui.dimidfield.label=Dimension ID
@@ -109,6 +117,7 @@ variantgui.crimsonapocalypse.mobhealth.label=Mob health multiplier
 variantgui.crimsonapocalypse.mobmelee.label=Mob damage multiplier
 variantgui.crimsonapocalypse.mobcap.label=Mobcap multiplier
 variantgui.crimsonapocalypse.infernaldifficulty.label=Infernal difficulty level
+variantgui.alteredpricing.multiplier.label=Cost Multiplier
 
 #Misc
 variants.dimlock.message.1=Otherworldly forces reject your attempt at crossing dimensional boundaries
@@ -143,7 +152,13 @@ variants.dimlock.message.29=There's a time and place for everything
 variants.dimlock.message.30=You rolled a 1. Critical Failure!
 variants.dimlock.message.31=Sorry, but this portal requires a premium subscription to use.
 
+# Singeblocks
+variants.singleblocks.desc.manufacturingtable.0=Basically a big crafting table
+variants.singleblocks.desc.manufacturingtable.1=Does not use power 
+variants.singleblocks.type.manufacturingtable=Crafting Table
 
+# Recipemaps
+vh.recipe.manufacturingTable=Manufacturing Table
 
 # logging and errors
 # variant loader

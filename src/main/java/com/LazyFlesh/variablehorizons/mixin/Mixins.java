@@ -78,7 +78,8 @@ public enum Mixins implements IMixins {
     ALLOW_VILLAGE_GENERATION_IN_ANY_BIOME(new MixinBuilder("Allow villages to generate in any biome")
         .addCommonMixins(
             "MixinStructureVillagePieces_AllowAnyBiome",
-            "AccessorChunkGeneratorRealistic",
+            "AccessorChunkGeneratorRealisticRWG1",
+            "AccessorChunkGeneratorRealisticRWG2",
             "MixinMapGenVillage_AllowAnyBiome")
         .setApplyIf(() -> (VariantNames.activeContains(VariantNames.SUPERFLAT.id) && !GeneralConfig.disableVariants))
         .addRequiredMod(TargetedMod.RWG)
@@ -138,9 +139,17 @@ public enum Mixins implements IMixins {
                 && GeneralConfig.startingDimID != -1
                 && !GeneralConfig.disableVariants)
         .addRequiredMod(TargetedMod.BOTANIA)
-        .setPhase(Phase.LATE))
-
-    ;
+        .setPhase(Phase.LATE)),
+    MAKE_LASERS_WIRELESS(new MixinBuilder("Make all lasers wireless")
+        .addCommonMixins("MixinMTEHatchEnergyTunnel_MakeWireless", "MixinMTEHatchDynamoTunnel_MakeWireless")
+        .setApplyIf(() -> VariantNames.activeContains(VariantNames.WIRELESS.id) && !GeneralConfig.disableVariants)
+        .addRequiredMod(TargetedMod.GREGTECH)
+        .setPhase(Phase.LATE)),
+    MAKE_DYNAMOS_WIRELESS(new MixinBuilder("Make all dynamos wireless")
+        .addCommonMixins("MixinMTEHatchDynamoMulti_MakeWireless", "MixinMTEHatchDynamo_MakeWireless")
+        .setApplyIf(() -> VariantNames.activeContains(VariantNames.WIRELESS.id) && !GeneralConfig.disableVariants)
+        .addRequiredMod(TargetedMod.GREGTECH)
+        .setPhase(Phase.LATE));
 
     private final MixinBuilder builder;
 

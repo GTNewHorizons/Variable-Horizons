@@ -9,6 +9,7 @@ import java.util.Set;
 import net.minecraft.util.StatCollector;
 
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
+import com.LazyFlesh.variablehorizons.variants.invasive.AlteredPricing;
 import com.LazyFlesh.variablehorizons.variants.invasive.DiffDimStart;
 import com.LazyFlesh.variablehorizons.variants.invasive.DimLocked;
 import com.LazyFlesh.variablehorizons.variants.invasive.GardenOfGrind;
@@ -16,12 +17,14 @@ import com.LazyFlesh.variablehorizons.variants.invasive.SkyGrid;
 import com.LazyFlesh.variablehorizons.variants.invasive.Skyblock;
 import com.LazyFlesh.variablehorizons.variants.invasive.VoidIsland;
 import com.LazyFlesh.variablehorizons.variants.runtime.AlteredRecipeTime;
+import com.LazyFlesh.variablehorizons.variants.runtime.Arcade;
 import com.LazyFlesh.variablehorizons.variants.runtime.ChancedRecipes;
 import com.LazyFlesh.variablehorizons.variants.runtime.CrimsonApocalypse;
 import com.LazyFlesh.variablehorizons.variants.runtime.InfinitePower;
 import com.LazyFlesh.variablehorizons.variants.runtime.NoPollution;
 import com.LazyFlesh.variablehorizons.variants.runtime.NoQuestRewards;
 import com.LazyFlesh.variablehorizons.variants.runtime.NoRocket;
+import com.LazyFlesh.variablehorizons.variants.runtime.Wireless;
 
 public enum VariantNames {
     // spotless:off
@@ -38,9 +41,9 @@ public enum VariantNames {
     ALTERED_RECIPE_TIME("ALTERED_TIME", new AlteredRecipeTime()),
     ALTERED_EFFICIENCY("ALTERED_EFFICIENCY"),
     CHANCED_RECIPES("CHANCED_RECIPES", new ChancedRecipes()),
-    CHEAP_MODE("CHEAP_MODE"),
-    EXPENSIVE_MODE("EXPENSIVE_MODE"),
+    ALTERED_PRICING("ALTERED_PRICING", new AlteredPricing()),
     INFINITE_POWER("INFINITE_POWER", new InfinitePower()),
+    WIRELESS("WIRELESS", new Wireless ()),
     CUSTOM_DIM_START("CUSTOM_DIM_START", new DiffDimStart()), // sets a different dim as the spawn dimension instead of OW
     SUPERFLAT("SUPERFLAT", new VariantNames[]{ VOID_WORLD, VOID_ISLAND }),
     SKYGRID("SKYGRID", new SkyGrid(), new VariantNames[]{ VOID_WORLD, VOID_ISLAND, SUPERFLAT }),
@@ -63,6 +66,7 @@ public enum VariantNames {
     DIMLOCKED("DIMLOCKED", new DimLocked(), new VariantNames[] { CUSTOM_DIM_START, NO_ROCKET },
         new VariantNames[] { NO_RECIPE_ADDITIONS }),
 
+    ARCADE("ARCADE", new Arcade(), new VariantNames[] { INFINITE_POWER, WIRELESS }, new VariantNames[] {})
 
     ;
     // spotless:on
