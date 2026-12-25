@@ -1,5 +1,6 @@
 package com.LazyFlesh.variablehorizons;
 
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
@@ -29,6 +30,7 @@ import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import forestry.core.config.Constants;
+import galacticgreg.api.enums.DimensionDef;
 import gregtech.crossmod.variablehorizons.VariantRecipeHook;
 
 public class CommonProxy {
@@ -105,6 +107,12 @@ public class CommonProxy {
             FMLCommonHandler.instance()
                 .bus()
                 .register(IslandControl.instance);
+
+            WorldServer startingDim = event.getServer()
+                .worldServerForDimension(GeneralConfig.startingDimID);
+            DimensionDef.getDefForWorld(startingDim)
+                .setOreVeinChance(0);
+
         }
         if (VariantNames.activeContains(VariantNames.ALTERED_RECIPE_TIME.id)) {
             VariableHorizons.LOG.info("Loading Recipe Time Altering Command.");
