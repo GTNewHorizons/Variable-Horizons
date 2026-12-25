@@ -8,10 +8,13 @@ import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 import com.LazyFlesh.variablehorizons.util.recipeBuilder.RecipeDraft;
 import com.LazyFlesh.variablehorizons.util.recipeBuilder.RecipeModifiers;
 import com.LazyFlesh.variablehorizons.util.recipeBuilder.RecipePhase;
+import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
+import gregtech.api.util.GTOreDictUnificator;
 
 public class Autoclave implements Runnable {
 
@@ -33,5 +36,17 @@ public class Autoclave implements Runnable {
             ALTERED_PRICING,
             RecipePhase.SCALE,
             d -> d.scaleAllInputsBalanced(circuitCostMultiplier, ItemList.LostQuantumCircuitRack.get(1)));
+
+        if (VariantNames.activeContains(VariantNames.GARDEN_OF_GRIND.id)) {
+            RecipeModifiers.modify(
+                "autoclave/asbestos",
+                VariantNames.GARDEN_OF_GRIND,
+                RecipePhase.SUBSTITUTE,
+                d -> d.itemIn()
+                    .replace(
+                        GTOreDictUnificator.get(OrePrefixes.dust, Materials.Olivine, 15),
+                        GTOreDictUnificator.get(OrePrefixes.gem, Materials.Olivine, 15)));
+        }
     }
+
 }
