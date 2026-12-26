@@ -6,6 +6,7 @@ import org.apache.logging.log4j.Logger;
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
 import com.LazyFlesh.variablehorizons.Config.GogConfig;
 import com.LazyFlesh.variablehorizons.Config.MobConfig;
+import com.LazyFlesh.variablehorizons.net.VHChannelHandler;
 import com.gtnewhorizon.gtnhlib.config.ConfigException;
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
@@ -30,6 +31,8 @@ public class VariableHorizons {
     public static final String VERSION = Tags.VERSION;
     public static final Logger LOG = LogManager.getLogger(MODID);
 
+    public static VHChannelHandler packetPipeline;
+
     @SidedProxy(
         clientSide = "com.LazyFlesh.variablehorizons.ClientProxy",
         serverSide = "com.LazyFlesh.variablehorizons.CommonProxy")
@@ -49,6 +52,8 @@ public class VariableHorizons {
     // preInit "Run before anything else. Read your config, create blocks, items, etc, and register them with the
     // GameRegistry." (Remove if not needed)
     public void preInit(FMLPreInitializationEvent event) {
+        packetPipeline = VHChannelHandler.init();
+
         proxy.preInit(event);
     }
 
