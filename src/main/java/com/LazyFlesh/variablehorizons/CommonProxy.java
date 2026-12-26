@@ -1,5 +1,8 @@
 package com.LazyFlesh.variablehorizons;
 
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.network.INetHandler;
+import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
@@ -122,5 +125,12 @@ public class CommonProxy {
                 .bus()
                 .register(VariantNames.INFINITE_POWER.loaderClass);
         }
+    }
+
+    public EntityPlayer getPlayerFromNetHandler(INetHandler handler) {
+        if (handler instanceof NetHandlerPlayServer) {
+            return ((NetHandlerPlayServer) handler).playerEntity;
+        }
+        return null;
     }
 }
