@@ -49,7 +49,8 @@ public class VariableHorizons {
 
     static {
         // Turns out, GTNH loads its recipes in in pre-init.
-        // meaining we have to somehow set this *before that*
+        // meaning we have to somehow set this *before that*
+        // so as soon as the class is registered it is. Risks should be minimal since the referenced classes are inert.
         VariantRecipeHook.set(new VariantRecipeBridge());
     }
 
