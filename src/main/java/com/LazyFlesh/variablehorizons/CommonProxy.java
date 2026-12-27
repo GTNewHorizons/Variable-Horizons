@@ -12,7 +12,6 @@ import com.LazyFlesh.variablehorizons.util.islands.IslandCommands;
 import com.LazyFlesh.variablehorizons.util.islands.IslandControl;
 import com.LazyFlesh.variablehorizons.util.islands.IslandControlSaveData;
 import com.LazyFlesh.variablehorizons.util.randomUtil;
-import com.LazyFlesh.variablehorizons.util.recipeBuilder.VariantRecipeBridge;
 import com.LazyFlesh.variablehorizons.variants.VariantCommands;
 import com.LazyFlesh.variablehorizons.variants.VariantLoader;
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
@@ -31,7 +30,6 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import forestry.core.config.Constants;
 import galacticgreg.api.enums.DimensionDef;
-import gregtech.crossmod.variablehorizons.VariantRecipeHook;
 
 public class CommonProxy {
 
@@ -64,7 +62,6 @@ public class CommonProxy {
             .bus()
             .register(VariantNames.ARCADE.loaderClass);
 
-        VariantRecipeHook.set(new VariantRecipeBridge());
     }
 
     // load "Do your mod setup. Build whatever data structures you care about. Register recipes." (Remove if not needed)
