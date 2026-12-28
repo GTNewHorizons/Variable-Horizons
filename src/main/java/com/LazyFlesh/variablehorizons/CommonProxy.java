@@ -1,8 +1,5 @@
 package com.LazyFlesh.variablehorizons;
 
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.network.INetHandler;
-import net.minecraft.network.NetHandlerPlayServer;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -33,6 +30,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import forestry.core.config.Constants;
 import galacticgreg.api.enums.DimensionDef;
@@ -70,6 +68,9 @@ public class CommonProxy {
             .register(VariantNames.ARCADE.loaderClass);
 
         VariantRecipeHook.set(new VariantRecipeBridge());
+
+        ConnectionPacket.bus = NetworkRegistry.INSTANCE.newEventDrivenChannel(ConnectionPacket.CHANNEL);
+        ConnectionPacket.bus.register(new ConnectionPacket());
     }
 
     // load "Do your mod setup. Build whatever data structures you care about. Register recipes." (Remove if not needed)
@@ -80,8 +81,9 @@ public class CommonProxy {
 
     // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
     public void postInit(FMLPostInitializationEvent event) {
-        MinecraftForge.EVENT_BUS.register(new ConnectionEvent());
-        MinecraftForge.EVENT_BUS.register(new ConnectionPacket());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new ConnectionEvent());
     }
 
     // damn nhcoremod... loads recipes too late. At least its not on server starting.
@@ -138,12 +140,6 @@ public class CommonProxy {
                 .bus()
                 .register(VariantNames.INFINITE_POWER.loaderClass);
         }
-    }
 
-    public EntityPlayer getPlayerFromNetHandler(INetHandler handler) {
-        if (handler instanceof NetHandlerPlayServer) {
-            return ((NetHandlerPlayServer) handler).playerEntity;
-        }
-        return null;
     }
 }

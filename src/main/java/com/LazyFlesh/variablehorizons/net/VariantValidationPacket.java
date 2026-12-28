@@ -4,6 +4,8 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
+import net.minecraft.util.ChatComponentText;
+
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 import cpw.mods.fml.client.FMLClientHandler;
@@ -26,13 +28,23 @@ public class VariantValidationPacket {
             for (int i : data) {
                 serverVariants.add(variants[i]);
             }
+            // server -> client
             for (VariantNames var : serverVariants) {
                 if (!VariantNames.activeContains(var.id)) {
                     throw new VariantMismatchException(serverVariants);
                 }
             }
+            // client -> server
+            for (String name : VariantNames.getActiveVariantNames()) {
+                if (serverVariants.contains(VariantNames.getVariantFromID(name))) {
+                    throw new VariantMismatchException(serverVariants);
+                }
+            }
 
         } catch (VariantMismatchException v) {
+            FMLClientHandler.instance()
+                .getClientToServerNetworkManager()
+                .closeChannel(new ChatComponentText("Variant mismatch."));
             FMLClientHandler.instance()
                 .showGuiScreen(new GuiVariantMismatchForServer(v));
         }
