@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
-import net.minecraft.util.ChatComponentText;
+import net.minecraft.entity.player.EntityPlayer;
 
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
@@ -21,7 +21,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class VariantValidationPacket {
 
     @SideOnly(Side.CLIENT)
-    public static void handlePacketClient(Collection<Integer> data) {
+    public static void handlePacketClient(Collection<Integer> data, EntityPlayer player) {
         try {
             Set<VariantNames> serverVariants = new HashSet<>();
             VariantNames[] variants = VariantNames.values();
@@ -42,11 +42,9 @@ public class VariantValidationPacket {
             }
 
         } catch (VariantMismatchException v) {
+            v.printStackTrace();
             FMLClientHandler.instance()
-                .getClientToServerNetworkManager()
-                .closeChannel(new ChatComponentText("Variant mismatch."));
-            FMLClientHandler.instance()
-                .showGuiScreen(new GuiVariantMismatchForServer(v));
+                .displayGuiScreen(player, new GuiVariantMismatchForServer(v));
         }
     }
 

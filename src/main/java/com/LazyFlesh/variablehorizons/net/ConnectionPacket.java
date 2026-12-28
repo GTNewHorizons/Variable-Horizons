@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import cpw.mods.fml.common.network.FMLEventChannel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.NetworkManager;
@@ -12,6 +11,7 @@ import net.minecraft.network.NetworkManager;
 import com.LazyFlesh.variablehorizons.VariableHorizons;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.network.FMLEventChannel;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
 import cpw.mods.fml.common.network.internal.FMLProxyPacket;
 import cpw.mods.fml.relauncher.Side;
@@ -36,7 +36,7 @@ public class ConnectionPacket {
                 for (int i = 0; i < length; i++) {
                     data.add(payload.readInt());
                 }
-                VariantValidationPacket.handlePacketClient(data);
+                VariantValidationPacket.handlePacketClient(data, player);
 
             }
             default -> {}
@@ -50,6 +50,7 @@ public class ConnectionPacket {
         return createPacket((byte) 10, ordinals);
     }
 
+    // creates packet to "variablehorizons" channel. Only things registered on this event bus channel will receive them.
     public static FMLProxyPacket createPacket(byte packetId, Collection<Integer> data) {
         final ByteBuf payload = Unpooled.buffer();
 
@@ -73,12 +74,12 @@ public class ConnectionPacket {
     public void onFMLProxyPacketData(NetworkManager manager, FMLProxyPacket packet, EntityPlayer player) {
         try {
             if (packet == null || packet.payload() == null) {
-                throw new RuntimeException("Empty packet sent to Galacticraft channel");
+                throw new RuntimeException("Empty packet sent to VariableHorizons channel");
             }
             final ByteBuf data = packet.payload();
             this.handle(data, player);
         } catch (final Exception e) {
-            VariableHorizons.LOG.error("GC login packet handler: Failed to read packet");
+            VariableHorizons.LOG.error("VH login packet handler: Failed to read packet");
             VariableHorizons.LOG.error(e.toString());
             e.printStackTrace();
         }
