@@ -199,7 +199,9 @@ public enum VariantNames {
         return StatCollector.translateToLocal("variants." + ID + ".name");
     }
 
-    // does the id match a variant's id
+    /**
+     * Checks for a Variant matching any of the given id's
+     */
     public static boolean contains(String... id) {
         for (String s : id) {
             if (allVariants.containsKey(s)) return true;
@@ -207,7 +209,9 @@ public enum VariantNames {
         return false;
     }
 
-    // does the id match an active variant's id
+    /**
+     * Checks for an active Variant matching any of the given id's
+     */
     public static boolean activeContains(String... id) {
         Set<String> active = getActiveVariantNames();
         for (String s : id) {

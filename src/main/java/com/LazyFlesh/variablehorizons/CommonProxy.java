@@ -4,6 +4,8 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
+import com.LazyFlesh.variablehorizons.net.ConnectionEvent;
+import com.LazyFlesh.variablehorizons.net.ConnectionPacket;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.RecipeLoader;
 import com.LazyFlesh.variablehorizons.tileentity.MTELoader;
 import com.LazyFlesh.variablehorizons.util.RecipeRemover;
@@ -27,6 +29,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import forestry.core.config.Constants;
 import galacticgreg.api.enums.DimensionDef;
@@ -62,6 +65,8 @@ public class CommonProxy {
             .bus()
             .register(VariantNames.ARCADE.loaderClass);
 
+        ConnectionPacket.bus = NetworkRegistry.INSTANCE.newEventDrivenChannel(ConnectionPacket.CHANNEL);
+        ConnectionPacket.bus.register(new ConnectionPacket());
     }
 
     // load "Do your mod setup. Build whatever data structures you care about. Register recipes." (Remove if not needed)
@@ -71,7 +76,11 @@ public class CommonProxy {
     }
 
     // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
-    public void postInit(FMLPostInitializationEvent event) {}
+    public void postInit(FMLPostInitializationEvent event) {
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new ConnectionEvent());
+    }
 
     // damn nhcoremod... loads recipes too late. At least its not on server starting.
     public void completeLoad(FMLLoadCompleteEvent event) {
@@ -127,5 +136,6 @@ public class CommonProxy {
                 .bus()
                 .register(VariantNames.INFINITE_POWER.loaderClass);
         }
+
     }
 }
