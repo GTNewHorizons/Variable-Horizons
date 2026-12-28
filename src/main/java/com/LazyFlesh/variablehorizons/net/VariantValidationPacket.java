@@ -46,7 +46,6 @@ public class VariantValidationPacket {
         } catch (VariantMismatchException v) {
             NetHandlerPlayClient handler = (NetHandlerPlayClient) FMLClientHandler.instance()
                 .getClientPlayHandler();
-            // FMLClientHandler.instance().showGuiScreen(new GuiVariantMismatchForServer(v));
 
             handler.handleDisconnect(new S40PacketDisconnect(new ChatComponentText("Variant mismatch.")));
 
