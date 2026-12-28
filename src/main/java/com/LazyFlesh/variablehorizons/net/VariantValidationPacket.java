@@ -38,7 +38,7 @@ public class VariantValidationPacket {
             }
             // client -> server
             for (String name : VariantNames.getActiveVariantNames()) {
-                if (serverVariants.contains(VariantNames.getVariantFromID(name))) {
+                if (!serverVariants.contains(VariantNames.getVariantFromID(name))) {
                     throw new VariantMismatchException(serverVariants);
                 }
             }
