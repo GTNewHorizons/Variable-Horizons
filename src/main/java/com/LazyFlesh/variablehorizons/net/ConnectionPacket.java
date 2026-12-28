@@ -36,7 +36,7 @@ public class ConnectionPacket {
                 for (int i = 0; i < length; i++) {
                     data.add(payload.readInt());
                 }
-                VariantValidationPacket.handlePacketClient(data, player);
+                VariantValidationPacket.handlePacketClient(data);
 
             }
             default -> {}
