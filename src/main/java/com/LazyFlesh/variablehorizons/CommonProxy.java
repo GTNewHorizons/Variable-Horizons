@@ -14,7 +14,6 @@ import com.LazyFlesh.variablehorizons.util.islands.IslandCommands;
 import com.LazyFlesh.variablehorizons.util.islands.IslandControl;
 import com.LazyFlesh.variablehorizons.util.islands.IslandControlSaveData;
 import com.LazyFlesh.variablehorizons.util.randomUtil;
-import com.LazyFlesh.variablehorizons.util.recipeBuilder.VariantRecipeBridge;
 import com.LazyFlesh.variablehorizons.variants.VariantCommands;
 import com.LazyFlesh.variablehorizons.variants.VariantLoader;
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
@@ -34,7 +33,6 @@ import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import forestry.core.config.Constants;
 import galacticgreg.api.enums.DimensionDef;
-import gregtech.crossmod.variablehorizons.VariantRecipeHook;
 
 public class CommonProxy {
 
@@ -66,8 +64,6 @@ public class CommonProxy {
         FMLCommonHandler.instance()
             .bus()
             .register(VariantNames.ARCADE.loaderClass);
-
-        VariantRecipeHook.set(new VariantRecipeBridge());
 
         ConnectionPacket.bus = NetworkRegistry.INSTANCE.newEventDrivenChannel(ConnectionPacket.CHANNEL);
         ConnectionPacket.bus.register(new ConnectionPacket());

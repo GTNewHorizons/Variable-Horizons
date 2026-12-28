@@ -45,14 +45,14 @@ public class CircuitAssembler implements Runnable {
 
         RecipeModifiers
             .modify("circuitassembler/electronic_circuit", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
-                d.scaleAllInputsBalanced(circuitCostMultiplier);
+                d.scaleAllInputsBalanced(circuitCostMultiplier, ItemList.Circuit_Parts_Vacuum_Tube.get(2L));
                 d.itemIn()
                     .condenseAll();
             });
 
         RecipeModifiers
             .modify("circuitassembler/electronic_circuit_smd", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
-                d.scaleAllInputsBalanced(circuitCostMultiplier);
+                d.scaleAllInputsBalanced(circuitCostMultiplier, ItemList.Circuit_Parts_Vacuum_Tube.get(2L));
                 d.itemIn()
                     .condenseAll();
             });
