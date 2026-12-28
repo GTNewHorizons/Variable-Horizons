@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import cpw.mods.fml.common.network.FMLEventChannel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.NetworkManager;
@@ -24,6 +25,7 @@ import io.netty.buffer.Unpooled;
 public class ConnectionPacket {
 
     public static final String CHANNEL = "variablehorizons";
+    public static FMLEventChannel bus;
 
     public void handle(ByteBuf payload, EntityPlayer player) {
         final int packetId = payload.readByte();
