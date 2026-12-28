@@ -16,10 +16,8 @@ public class ConnectionEvent {
     @SubscribeEvent
     public void onConnectionReceived(FMLNetworkEvent.ServerConnectionFromClientEvent event) {
         // send server's VariantNames
-        if (VariantNames.getActiveVariantNames()
-            .isEmpty()) return;
-
         Set<Integer> variantOrdinals = new HashSet<>();
+
         for (String name : VariantNames.getActiveVariantNames()) {
             variantOrdinals.add(
                 VariantNames.getVariantFromID(name)
