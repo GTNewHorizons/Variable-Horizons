@@ -1,19 +1,25 @@
 package com.LazyFlesh.variablehorizons.net;
 
+import java.util.Set;
+
 import net.minecraft.client.gui.GuiButton;
-import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiErrorScreen;
 import net.minecraft.client.resources.I18n;
 
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 import cpw.mods.fml.client.FMLClientHandler;
 
-public class GuiVariantMismatchForServer extends GuiScreen {
+/**
+ * Adapted from {@link cpw.mods.fml.client.GuiModsMissingForServer}
+ */
+public class GuiVariantMismatchForServer extends GuiErrorScreen {
 
-    private VariantMismatchException serverVariants;
+    private final Set<VariantNames> serverVariants;
 
-    public GuiVariantMismatchForServer(VariantMismatchException serverVariants) {
-        this.serverVariants = serverVariants;
+    public GuiVariantMismatchForServer(VariantMismatchException v) {
+        super(null, null);
+        this.serverVariants = v.serverVariants;
     }
 
     /**
@@ -39,7 +45,7 @@ public class GuiVariantMismatchForServer extends GuiScreen {
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         this.drawDefaultBackground();
-        int offset = Math.max(85 - serverVariants.serverVariants.size() * 10, 10);
+        int offset = Math.max(85 - serverVariants.size() * 10, 10);
         this.drawCenteredString(
             this.fontRendererObj,
             "Could not connect to this server",
@@ -61,9 +67,9 @@ public class GuiVariantMismatchForServer extends GuiScreen {
             offset,
             0xFFFFFF);
         offset += 5;
-        for (VariantNames v : serverVariants.serverVariants) {
+        for (VariantNames v : serverVariants) {
             offset += 10;
-            this.drawCenteredString(this.fontRendererObj, "\t" + v.id, this.width / 2, offset, 0xEEEEEE);
+            this.drawCenteredString(this.fontRendererObj, "\t" + v.id + "\t", this.width / 2, offset, 0xEEEEEE);
         }
         super.drawScreen(mouseX, mouseY, partialTicks);
     }

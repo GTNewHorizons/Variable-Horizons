@@ -7,6 +7,8 @@ import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
+import com.LazyFlesh.variablehorizons.net.ConnectionEvent;
+import com.LazyFlesh.variablehorizons.net.ConnectionPacket;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.RecipeLoader;
 import com.LazyFlesh.variablehorizons.tileentity.MTELoader;
 import com.LazyFlesh.variablehorizons.util.RecipeRemover;
@@ -77,7 +79,10 @@ public class CommonProxy {
     }
 
     // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
-    public void postInit(FMLPostInitializationEvent event) {}
+    public void postInit(FMLPostInitializationEvent event) {
+        MinecraftForge.EVENT_BUS.register(new ConnectionEvent());
+        MinecraftForge.EVENT_BUS.register(new ConnectionPacket());
+    }
 
     // damn nhcoremod... loads recipes too late. At least its not on server starting.
     public void completeLoad(FMLLoadCompleteEvent event) {

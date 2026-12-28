@@ -6,6 +6,9 @@ import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 import cpw.mods.fml.common.EnhancedRuntimeException;
 
+/**
+ * Adapted from {@link cpw.mods.fml.common.MissingModsException}
+ */
 public class VariantMismatchException extends EnhancedRuntimeException {
 
     private static final long serialVersionUID = 1L;
@@ -19,7 +22,7 @@ public class VariantMismatchException extends EnhancedRuntimeException {
     protected void printStackTrace(EnhancedRuntimeException.WrappedPrintStream stream) {
         stream.println("Server Variants:");
         for (VariantNames v : serverVariants) {
-            stream.println("\t" + v.id);
+            stream.println("\t" + v.id + "\t");
         }
         stream.println("");
     }
