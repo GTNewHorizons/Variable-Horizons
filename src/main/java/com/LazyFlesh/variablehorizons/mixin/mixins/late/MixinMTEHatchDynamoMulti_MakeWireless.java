@@ -19,7 +19,7 @@ import gregtech.api.metatileentity.implementations.MTEHatchDynamo;
 import gregtech.common.misc.WirelessNetworkManager;
 import tectech.thing.metaTileEntity.hatch.MTEHatchDynamoMulti;
 
-@Mixin(MTEHatchDynamoMulti.class)
+@Mixin(value = MTEHatchDynamoMulti.class, remap = false)
 public class MixinMTEHatchDynamoMulti_MakeWireless extends MTEHatchDynamo {
 
     @Shadow

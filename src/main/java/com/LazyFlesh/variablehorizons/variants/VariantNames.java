@@ -15,6 +15,7 @@ import com.LazyFlesh.variablehorizons.variants.invasive.DimLocked;
 import com.LazyFlesh.variablehorizons.variants.invasive.GardenOfGrind;
 import com.LazyFlesh.variablehorizons.variants.invasive.SkyGrid;
 import com.LazyFlesh.variablehorizons.variants.invasive.VoidIsland;
+import com.LazyFlesh.variablehorizons.variants.invasive.VoidWorld;
 import com.LazyFlesh.variablehorizons.variants.runtime.AlteredRecipeTime;
 import com.LazyFlesh.variablehorizons.variants.runtime.Arcade;
 import com.LazyFlesh.variablehorizons.variants.runtime.ChancedRecipes;
@@ -32,7 +33,7 @@ public enum VariantNames {
     // modifies one thing, can be stacked with each other (barring incompats)
     // i.e. turns off quests; makes it hardcore; halves all processing time, etc.
     NO_RECIPE_ADDITIONS("NO_RECIPE_ADDITIONS"), // Specifies additions, since, i.e. NoRocket removes rocket recipes.
-    VOID_WORLD("VOID_WORLD"), // no land anywhere
+    VOID_WORLD("VOID_WORLD", new VoidWorld()), // no land anywhere
     VOID_ISLAND("VOID_ISLAND", new VoidIsland()), // Starting Dim is a sky island.
     NO_ROCKET("NO_ROCKET", new NoRocket()), // removes rocket recipes
     NO_QUEST_REWARDS("NO_QUEST_REWARDS", new NoQuestRewards()),
@@ -199,7 +200,9 @@ public enum VariantNames {
         return StatCollector.translateToLocal("variants." + ID + ".name");
     }
 
-    // does the id match a variant's id
+    /**
+     * Checks for a Variant matching any of the given id's
+     */
     public static boolean contains(String... id) {
         for (String s : id) {
             if (allVariants.containsKey(s)) return true;
@@ -207,7 +210,9 @@ public enum VariantNames {
         return false;
     }
 
-    // does the id match an active variant's id
+    /**
+     * Checks for an active Variant matching any of the given id's
+     */
     public static boolean activeContains(String... id) {
         Set<String> active = getActiveVariantNames();
         for (String s : id) {

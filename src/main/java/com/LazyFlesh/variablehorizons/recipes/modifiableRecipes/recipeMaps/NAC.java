@@ -70,7 +70,7 @@ public class NAC implements Runnable {
                 .metadata(NanochipAssemblyMatrixTierKey.INSTANCE, recipeTier)
                 .metadata(GTRecipeConstants.CIRCUIT_CALIBRATION_TYPE, output.getCircuitComponent().circuitType)
                 .itemInputs(inputs)
-                .fluidInputs(fluidInputs.toArray(new FluidStack[0]))
+                .fluidInputs((Object[]) fluidInputs.toArray(new FluidStack[0]))
                 .itemOutputs(
                     output.getCircuitComponent()
                         .getFakeStack(output.getSize()))
