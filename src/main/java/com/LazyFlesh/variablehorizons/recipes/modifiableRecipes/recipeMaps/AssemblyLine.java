@@ -88,11 +88,29 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/luv_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_IV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/luv_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_LuV.get(1));
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/luv_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_IV.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/luv_conveyor", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_LuV.get(1));
@@ -100,11 +118,29 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/luv_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_IV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/luv_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_LuV.get(1));
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/luv_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_IV.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/luv_robot_arm", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
@@ -118,6 +154,15 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/luv_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_IV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/luv_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
                 partCostMultiplier,
@@ -126,6 +171,15 @@ public class AssemblyLine implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/luv_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_IV.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/luv_sensor", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
@@ -136,6 +190,15 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/luv_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_IV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/luv_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
                 partCostMultiplier,
@@ -144,6 +207,15 @@ public class AssemblyLine implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/luv_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_IV.get(1));
+            });
     }
 
     private static void zpmParts() {
@@ -154,11 +226,29 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_LuV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/zpm_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_ZPM.get(1));
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_LuV.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/zpm_conveyor", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_ZPM.get(1));
@@ -166,11 +256,29 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_LuV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/zpm_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_ZPM.get(1));
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_LuV.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/zpm_robot_arm", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
@@ -184,6 +292,15 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_LuV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/zpm_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
                 partCostMultiplier,
@@ -192,6 +309,15 @@ public class AssemblyLine implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_LuV.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/zpm_sensor", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
@@ -202,6 +328,15 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_LuV.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/zpm_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
                 partCostMultiplier,
@@ -210,6 +345,15 @@ public class AssemblyLine implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_LuV.get(1));
+            });
     }
 
     private static void uvParts() {
@@ -220,11 +364,29 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/uv_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_ZPM.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/uv_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UV.get(1));
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_ZPM.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/uv_conveyor", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UV.get(1));
@@ -232,11 +394,29 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/uv_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_ZPM.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/uv_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UV.get(1));
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_ZPM.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/uv_robot_arm", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
@@ -250,6 +430,15 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/uv_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_ZPM.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/uv_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
                 partCostMultiplier,
@@ -258,6 +447,15 @@ public class AssemblyLine implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_ZPM.get(1));
+            });
 
         RecipeModifiers.modify("assemblyLine/uv_sensor", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
@@ -268,6 +466,15 @@ public class AssemblyLine implements Runnable {
                 .condenseAll();
         });
 
+        RecipeModifiers.modify(
+            "assemblyLine/uv_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_ZPM.get(1));
+            });
+
         RecipeModifiers.modify("assemblyLine/uv_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
             d.scaleAllInputsBalanced(
                 partCostMultiplier,
@@ -276,6 +483,15 @@ public class AssemblyLine implements Runnable {
             d.itemIn()
                 .condenseAll();
         });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_ZPM.get(1));
+            });
     }
 
     private static void uhvParts() {
@@ -287,11 +503,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_UV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uhv_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UHV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_UV.get(1));
             });
 
         RecipeModifiers
@@ -301,11 +535,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_UV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uhv_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UHV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_UV.get(1));
             });
 
         RecipeModifiers
@@ -321,6 +573,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_UV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uhv_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -329,6 +590,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UHV), 4L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_UV.get(1));
             });
 
         RecipeModifiers
@@ -341,6 +611,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_UV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uhv_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -349,6 +628,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UEV), 4L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_UV.get(1));
             });
     }
 
@@ -361,11 +649,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_UHV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uev_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UEV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_UHV.get(1));
             });
 
         RecipeModifiers
@@ -375,11 +681,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_UHV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uev_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UEV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_UHV.get(1));
             });
 
         RecipeModifiers
@@ -395,6 +719,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_UHV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uev_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -403,6 +736,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UEV), 4L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_UHV.get(1));
             });
 
         RecipeModifiers
@@ -415,6 +757,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_UHV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uev_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -423,6 +774,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UIV), 4L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_UHV.get(1));
             });
     }
 
@@ -435,11 +795,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_UEV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uiv_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UIV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_UEV.get(1));
             });
 
         RecipeModifiers
@@ -449,11 +827,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_UEV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uiv_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UIV.get(2L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_UEV.get(1));
             });
 
         RecipeModifiers
@@ -469,6 +865,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_UEV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uiv_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -477,6 +882,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UIV), 4L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_UEV.get(1));
             });
 
         RecipeModifiers
@@ -489,6 +903,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_UEV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uiv_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -497,6 +920,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UMV), 4 });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_UEV.get(1));
             });
     }
 
@@ -509,11 +941,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_UIV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/umv_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UMV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_UIV.get(1));
             });
 
         RecipeModifiers
@@ -523,11 +973,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_UIV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/umv_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UMV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_UIV.get(1));
             });
 
         RecipeModifiers
@@ -543,6 +1011,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_UIV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/umv_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -551,6 +1028,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UMV), 4L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_UIV.get(1));
             });
 
         RecipeModifiers
@@ -563,6 +1049,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_UIV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/umv_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -571,6 +1066,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UXV), 4 });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_UIV.get(1));
             });
     }
 
@@ -583,11 +1087,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_motor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Motor_UMV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uxv_pump", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UXV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_pump",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Pump_UMV.get(1));
             });
 
         RecipeModifiers
@@ -597,11 +1119,29 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_conveyor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Conveyor_Module_UMV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uxv_piston", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(partCostMultiplier, ItemList.Electric_Motor_UXV.get(1L));
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_piston",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Electric_Piston_UMV.get(1));
             });
 
         RecipeModifiers
@@ -617,6 +1157,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_robot_arm",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Robot_Arm_UMV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uxv_emitter", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -625,6 +1174,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UXV), 2L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_emitter",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Emitter_UMV.get(1));
             });
 
         RecipeModifiers
@@ -637,6 +1195,15 @@ public class AssemblyLine implements Runnable {
                     .condenseAll();
             });
 
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_sensor",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Sensor_UMV.get(1));
+            });
+
         RecipeModifiers
             .modifyAssemblyLine("assemblyLine/uxv_field_gen", VariantNames.ALTERED_PRICING, RecipePhase.SCALE, d -> {
                 d.scaleAllInputsBalanced(
@@ -645,6 +1212,15 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.MAX), 2L });
                 d.itemIn()
                     .condenseAll();
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_field_gen",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Field_Generator_UMV.get(1));
             });
     }
 
