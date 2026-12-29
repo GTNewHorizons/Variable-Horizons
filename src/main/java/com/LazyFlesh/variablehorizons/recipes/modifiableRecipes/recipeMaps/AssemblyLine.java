@@ -27,6 +27,7 @@ public class AssemblyLine implements Runnable {
         umvParts();
         uxvParts();
         coils();
+        energyAndDynamoHatches();
     }
 
     private static void circuitStuff() {
@@ -1251,6 +1252,153 @@ public class AssemblyLine implements Runnable {
                     new Object[] { OrePrefixes.circuit.get(Materials.UIV), 2L });
                 d.itemIn()
                     .condenseAll();
+            });
+    }
+
+    private static void energyAndDynamoHatches() {
+
+        RecipeModifiers.modify(
+            "assemblyLine/luv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_IV.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/luv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_IV.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_LuV.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_LuV.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_ZPM.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_ZPM.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_UV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_UV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_UHV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_UHV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_UEV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_UEV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_UIV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_UIV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_UMV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_UMV.get(1));
             });
     }
 }

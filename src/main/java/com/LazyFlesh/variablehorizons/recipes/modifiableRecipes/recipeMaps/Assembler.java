@@ -48,6 +48,7 @@ public class Assembler implements Runnable {
         if (NewHorizonsCoreMod.isModLoaded()) {
             coils();
         }
+        energyAndDynamoHatches();
         misc();
     }
 
@@ -1092,6 +1093,153 @@ public class Assembler implements Runnable {
                         .condenseAll();
                 });
         }
+    }
+
+    private static void energyAndDynamoHatches() {
+
+        RecipeModifiers.modify(
+            "assembler/lv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_ULV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/lv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_ULV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/mv_energy_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_LV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/mv_dynamo_hatch",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_LV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/hv_energy_hatch_helium",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_MV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/hv_dynamo_hatch_helium",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_MV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/hv_energy_hatch_nak",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_MV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/hv_dynamo_hatch_nak",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_MV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/ev_energy_hatch_helium",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_HV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/ev_dynamo_hatch_helium",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_HV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/ev_energy_hatch_nak",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_HV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/ev_dynamo_hatch_nak",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_HV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/iv_energy_hatch_helium",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_EV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/iv_dynamo_hatch_helium",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_EV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/iv_energy_hatch_nak",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Energy_EV.get(1L));
+            });
+
+        RecipeModifiers.modify(
+            "assembler/iv_dynamo_hatch_nak",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.Hatch_Dynamo_EV.get(1L));
+            });
     }
 
     private static void misc() {
