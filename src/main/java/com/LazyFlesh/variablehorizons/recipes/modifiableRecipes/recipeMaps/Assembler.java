@@ -24,8 +24,8 @@ public class Assembler implements Runnable {
         ItemList.Electric_Pump_LuV.get(1), ItemList.Electric_Pump_ZPM.get(1), ItemList.Electric_Pump_UV.get(1),
         ItemList.Electric_Pump_UHV.get(1), ItemList.Electric_Pump_UEV.get(1), ItemList.Electric_Pump_UIV.get(1),
         ItemList.Electric_Pump_UMV.get(1) };
-    private static final String[] TIER_NAMES = new String[] { "mv", "hv", "ev", "iv", "luv", "zpm", "uv", "uhv", "uev",
-        "uiv", "umv" };
+    private static final String[] TIER_NAMES = new String[] { "ulv", "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv",
+        "uhv", "uev", "uiv", "umv", "uxv", "max" };
     private static final Materials[] COIL_MATS = new Materials[] { Materials.Cupronickel, Materials.Kanthal,
         Materials.Nichrome, Materials.TPV, Materials.HSSG, Materials.HSSS, Materials.Naquadah, Materials.NaquadahAlloy,
         Materials.Trinium, Materials.ElectrumFlux, Materials.DraconiumAwakened };
@@ -49,6 +49,7 @@ public class Assembler implements Runnable {
             coils();
         }
         energyAndDynamoHatches();
+        inOutBusesHatches();
         misc();
     }
 
@@ -1015,7 +1016,7 @@ public class Assembler implements Runnable {
 
             if (i < 8) {
                 RecipeModifiers.modify(
-                    "assembler/" + TIER_NAMES[i] + "_superconductor_helium",
+                    "assembler/" + TIER_NAMES[i + 2] + "_superconductor_helium",
                     VariantNames.ALTERED_PRICING,
                     RecipePhase.SCALE,
                     d -> {
@@ -1028,7 +1029,7 @@ public class Assembler implements Runnable {
 
             if (i < 10) {
                 RecipeModifiers.modify(
-                    "assembler/" + TIER_NAMES[i] + "_superconductor_liquid_helium",
+                    "assembler/" + TIER_NAMES[i + 2] + "_superconductor_liquid_helium",
                     VariantNames.ALTERED_PRICING,
                     RecipePhase.SCALE,
                     d -> {
@@ -1040,7 +1041,7 @@ public class Assembler implements Runnable {
             }
 
             RecipeModifiers.modify(
-                "assembler/" + TIER_NAMES[i] + "_superconductor_spacetime",
+                "assembler/" + TIER_NAMES[i + 2] + "_superconductor_spacetime",
                 VariantNames.ALTERED_PRICING,
                 RecipePhase.SCALE,
                 d -> {
@@ -1240,6 +1241,291 @@ public class Assembler implements Runnable {
                 d.itemIn()
                     .addFirst(ItemList.Hatch_Dynamo_EV.get(1L));
             });
+    }
+
+    private static void inOutBusesHatches() {
+        for (int i = 0; i < 4; i++) {
+            RecipeModifiers.modify(
+                "assembler/lv_input_bus_" + i,
+                VariantNames.RECURSION_SQUARED,
+                RecipePhase.STRUCTURE,
+                d -> {
+                    d.itemIn()
+                        .addFirst(ItemList.Hatch_Input_Bus_ULV.get(1L));
+                });
+
+            RecipeModifiers.modify(
+                "assembler/lv_input_hatch_" + i,
+                VariantNames.RECURSION_SQUARED,
+                RecipePhase.STRUCTURE,
+                d -> {
+                    d.itemIn()
+                        .addFirst(ItemList.Hatch_Input_ULV.get(1L));
+                });
+
+            RecipeModifiers.modify(
+                "assembler/lv_output_bus_" + i,
+                VariantNames.RECURSION_SQUARED,
+                RecipePhase.STRUCTURE,
+                d -> {
+                    d.itemIn()
+                        .addFirst(ItemList.Hatch_Output_Bus_ULV.get(1L));
+                });
+
+            RecipeModifiers.modify(
+                "assembler/lv_output_hatch_" + i,
+                VariantNames.RECURSION_SQUARED,
+                RecipePhase.STRUCTURE,
+                d -> {
+                    d.itemIn()
+                        .addFirst(ItemList.Hatch_Output_ULV.get(1L));
+                });
+
+            if (i < 3) {
+                RecipeModifiers.modify(
+                    "assembler/mv_input_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_Bus_LV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/mv_input_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_LV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/mv_output_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_Bus_LV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/mv_output_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_LV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/hv_input_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_Bus_MV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/hv_input_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_MV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/hv_output_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_Bus_MV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/hv_output_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_MV.get(1L));
+                    });
+            }
+
+            if (i < 2) {
+                RecipeModifiers.modify(
+                    "assembler/ev_input_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_Bus_HV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/ev_input_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_HV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/ev_output_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_Bus_HV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/ev_output_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_HV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/iv_input_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_Bus_EV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/iv_input_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_EV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/iv_output_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_Bus_EV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/iv_output_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_EV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/luv_input_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_Bus_IV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/luv_input_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Input_IV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/luv_output_bus_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_Bus_IV.get(1L));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/luv_output_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.Hatch_Output_IV.get(1L));
+                    });
+            }
+        }
+
+        for (int i = 7; i < TIER_NAMES.length; i++) {
+            int finalI = i;
+            if (i < 10) {
+                RecipeModifiers.modify(
+                    "assembler/" + TIER_NAMES[i] + "_input_bus",
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.HATCHES_INPUT_BUS[finalI - 1].get(1));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/" + TIER_NAMES[i] + "_output_bus",
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.HATCHES_OUTPUT_BUS[finalI - 1].get(1));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/" + TIER_NAMES[i] + "_input_hatch",
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.HATCHES_INPUT[finalI - 1].get(1));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/" + TIER_NAMES[i] + "_output_hatch",
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.HATCHES_OUTPUT[finalI - 1].get(1));
+                    });
+            } else {
+                RecipeModifiers.modify(
+                    "assembler/input_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.HATCHES_INPUT[finalI - 1].get(1));
+                    });
+
+                RecipeModifiers.modify(
+                    "assembler/output_hatch_" + i,
+                    VariantNames.RECURSION_SQUARED,
+                    RecipePhase.STRUCTURE,
+                    d -> {
+                        d.itemIn()
+                            .addFirst(ItemList.HATCHES_OUTPUT[finalI - 1].get(1));
+                    });
+            }
+
+        }
+
     }
 
     private static void misc() {
