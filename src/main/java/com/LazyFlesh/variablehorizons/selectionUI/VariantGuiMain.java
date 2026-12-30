@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -1106,7 +1107,8 @@ public class VariantGuiMain extends GuiScreen {
             int yOffset = y + (slotHeight - VariantGuiMain.this.fontRendererObj.FONT_HEIGHT) / 2;
 
             int color;
-            if (activeVariantsCache.contains(selectedVariantID)) {
+            if (activeVariantsCache.contains(selectedVariantID)
+                || Objects.equals(selectedVariantID, VariantNames.NORMAL.id)) {
                 color = 0x45f542;
             } else if (isIncompatibleWithActive(selectedVariant)) {
                 color = 0xFF5555;
