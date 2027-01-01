@@ -119,6 +119,13 @@ variantgui.crimsonapocalypse.mobcap.label=Mobcap multiplier
 variantgui.crimsonapocalypse.infernaldifficulty.label=Infernal difficulty level
 variantgui.alteredpricing.multiplier.label=Cost Multiplier
 
+#Variant GUI category names
+variantgui.category.all=All variants
+variantgui.category.world=World related changes
+variantgui.category.recipes=Recipe changes
+variantgui.category.difficulty=Mob difficulty changes
+variantgui.category.misc=Miscellaneous changes
+
 #Misc
 variants.dimlock.message.1=Otherworldly forces reject your attempt at crossing dimensional boundaries
 variants.dimlock.message.2=You don't have the right, O you don't have the right, therefore you don't have the right, O you don't have the right
