@@ -7,6 +7,7 @@ import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
 import com.LazyFlesh.variablehorizons.Config.GogConfig;
 import com.LazyFlesh.variablehorizons.Config.MobConfig;
 import com.LazyFlesh.variablehorizons.Config.SkyblockConfig;
+import com.LazyFlesh.variablehorizons.util.recipeBuilder.VariantRecipeBridge;
 import com.gtnewhorizon.gtnhlib.config.ConfigException;
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 
@@ -18,6 +19,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import gregtech.crossmod.variablehorizons.VariantRecipeHook;
 
 @Mod(
     modid = VariableHorizons.MODID,
@@ -45,6 +47,13 @@ public class VariableHorizons {
         } catch (ConfigException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    static {
+        // Turns out, GTNH loads its recipes in in pre-init.
+        // meaning we have to somehow set this *before that*
+        // so as soon as the class is registered it is. Risks should be minimal since the referenced classes are inert.
+        VariantRecipeHook.set(new VariantRecipeBridge());
     }
 
     @Mod.EventHandler

@@ -20,6 +20,7 @@ import forestry.apiculture.genetics.BeeDefinition;
 import forestry.plugins.PluginApiculture;
 import magicbees.bees.BeeSpecies;
 
+@SuppressWarnings("unchecked")
 public class VillagerRecipe implements IVillageTradeHandler {
 
     @Override

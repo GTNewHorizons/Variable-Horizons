@@ -1,8 +1,11 @@
 package com.LazyFlesh.variablehorizons;
 
+import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
+import com.LazyFlesh.variablehorizons.net.ConnectionEvent;
+import com.LazyFlesh.variablehorizons.net.ConnectionPacket;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.RecipeLoader;
 import com.LazyFlesh.variablehorizons.tileentity.MTELoader;
 import com.LazyFlesh.variablehorizons.util.RecipeRemover;
@@ -11,7 +14,6 @@ import com.LazyFlesh.variablehorizons.util.islands.IslandCommands;
 import com.LazyFlesh.variablehorizons.util.islands.IslandControl;
 import com.LazyFlesh.variablehorizons.util.islands.IslandControlSaveData;
 import com.LazyFlesh.variablehorizons.util.randomUtil;
-import com.LazyFlesh.variablehorizons.util.recipeBuilder.VariantRecipeBridge;
 import com.LazyFlesh.variablehorizons.variants.VariantCommands;
 import com.LazyFlesh.variablehorizons.variants.VariantLoader;
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
@@ -27,9 +29,10 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
+import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.registry.VillagerRegistry;
 import forestry.core.config.Constants;
-import gregtech.crossmod.variablehorizons.VariantRecipeHook;
+import galacticgreg.api.enums.DimensionDef;
 
 public class CommonProxy {
 
@@ -62,7 +65,8 @@ public class CommonProxy {
             .bus()
             .register(VariantNames.ARCADE.loaderClass);
 
-        VariantRecipeHook.set(new VariantRecipeBridge());
+        ConnectionPacket.bus = NetworkRegistry.INSTANCE.newEventDrivenChannel(ConnectionPacket.CHANNEL);
+        ConnectionPacket.bus.register(new ConnectionPacket());
     }
 
     // load "Do your mod setup. Build whatever data structures you care about. Register recipes." (Remove if not needed)
@@ -72,7 +76,11 @@ public class CommonProxy {
     }
 
     // postInit "Handle interaction with other mods, complete your setup based on this." (Remove if not needed)
-    public void postInit(FMLPostInitializationEvent event) {}
+    public void postInit(FMLPostInitializationEvent event) {
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new ConnectionEvent());
+    }
 
     // damn nhcoremod... loads recipes too late. At least its not on server starting.
     public void completeLoad(FMLLoadCompleteEvent event) {
@@ -105,6 +113,12 @@ public class CommonProxy {
             FMLCommonHandler.instance()
                 .bus()
                 .register(IslandControl.instance);
+
+            WorldServer startingDim = event.getServer()
+                .worldServerForDimension(GeneralConfig.startingDimID);
+            DimensionDef.getDefForWorld(startingDim)
+                .setOreVeinChance(0);
+
         }
         if (VariantNames.activeContains(VariantNames.ALTERED_RECIPE_TIME.id)) {
             VariableHorizons.LOG.info("Loading Recipe Time Altering Command.");
@@ -122,5 +136,6 @@ public class CommonProxy {
                 .bus()
                 .register(VariantNames.INFINITE_POWER.loaderClass);
         }
+
     }
 }

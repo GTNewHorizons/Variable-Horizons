@@ -1,6 +1,14 @@
 package com.LazyFlesh.variablehorizons.variants;
 
+import static com.LazyFlesh.variablehorizons.variants.VariantCategory.ALL;
+import static com.LazyFlesh.variablehorizons.variants.VariantCategory.DIFFICULTY;
+import static com.LazyFlesh.variablehorizons.variants.VariantCategory.MISC;
+import static com.LazyFlesh.variablehorizons.variants.VariantCategory.RECIPES;
+import static com.LazyFlesh.variablehorizons.variants.VariantCategory.WORLD;
+
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -14,8 +22,8 @@ import com.LazyFlesh.variablehorizons.variants.invasive.DiffDimStart;
 import com.LazyFlesh.variablehorizons.variants.invasive.DimLocked;
 import com.LazyFlesh.variablehorizons.variants.invasive.GardenOfGrind;
 import com.LazyFlesh.variablehorizons.variants.invasive.SkyGrid;
-import com.LazyFlesh.variablehorizons.variants.invasive.Skyblock;
 import com.LazyFlesh.variablehorizons.variants.invasive.VoidIsland;
+import com.LazyFlesh.variablehorizons.variants.invasive.VoidWorld;
 import com.LazyFlesh.variablehorizons.variants.runtime.AlteredRecipeTime;
 import com.LazyFlesh.variablehorizons.variants.runtime.Arcade;
 import com.LazyFlesh.variablehorizons.variants.runtime.ChancedRecipes;
@@ -33,45 +41,46 @@ public enum VariantNames {
     // modifies one thing, can be stacked with each other (barring incompats)
     // i.e. turns off quests; makes it hardcore; halves all processing time, etc.
     NO_RECIPE_ADDITIONS("NO_RECIPE_ADDITIONS"), // Specifies additions, since, i.e. NoRocket removes rocket recipes.
-    VOID_WORLD("VOID_WORLD"), // no land anywhere
-    VOID_ISLAND("VOID_ISLAND", new VoidIsland()), // Starting Dim is a sky island.
-    NO_ROCKET("NO_ROCKET", new NoRocket()), // removes rocket recipes
-    NO_QUEST_REWARDS("NO_QUEST_REWARDS", new NoQuestRewards()),
-    NO_POLLUTION("NO_POLLUTION", new NoPollution()),
-    ALTERED_RECIPE_TIME("ALTERED_TIME", new AlteredRecipeTime()),
-    ALTERED_EFFICIENCY("ALTERED_EFFICIENCY"),
-    CHANCED_RECIPES("CHANCED_RECIPES", new ChancedRecipes()),
-    ALTERED_PRICING("ALTERED_PRICING", new AlteredPricing()),
-    INFINITE_POWER("INFINITE_POWER", new InfinitePower()),
-    WIRELESS("WIRELESS", new Wireless ()),
-    CUSTOM_DIM_START("CUSTOM_DIM_START", new DiffDimStart()), // sets a different dim as the spawn dimension instead of OW
-    SUPERFLAT("SUPERFLAT", new VariantNames[]{ VOID_WORLD, VOID_ISLAND }),
-    SKYGRID("SKYGRID", new SkyGrid(), new VariantNames[]{ VOID_WORLD, VOID_ISLAND, SUPERFLAT }),
-    MONOBLOCK("MONOBLOCK", new VariantNames[]{ NO_RECIPE_ADDITIONS }),
-    CRIMSON_APOCALYPSE("CRIMSON_APOCALYPSE", new CrimsonApocalypse()),
+    VOID_WORLD("VOID_WORLD", new VoidWorld(), WORLD), // no land anywhere
+    VOID_ISLAND("VOID_ISLAND", new VoidIsland(), WORLD), // Starting Dim is a sky island.
+    NO_ROCKET("NO_ROCKET", new NoRocket(), RECIPES), // removes rocket recipes
+    NO_QUEST_REWARDS("NO_QUEST_REWARDS", new NoQuestRewards(), MISC),
+    NO_POLLUTION("NO_POLLUTION", new NoPollution(), MISC),
+    ALTERED_RECIPE_TIME("ALTERED_TIME", new AlteredRecipeTime(), RECIPES),
+    //ALTERED_EFFICIENCY("ALTERED_EFFICIENCY", RECIPES), Nuked for now
+    CHANCED_RECIPES("CHANCED_RECIPES", new ChancedRecipes(), RECIPES),
+    ALTERED_PRICING("ALTERED_PRICING", new AlteredPricing(), RECIPES),
+    INFINITE_POWER("INFINITE_POWER", new InfinitePower(), MISC),
+    WIRELESS("WIRELESS", new Wireless(), RECIPES, MISC),
+    CUSTOM_DIM_START("CUSTOM_DIM_START", new DiffDimStart(), WORLD), // sets a different dim as the spawn dimension instead of OW
+    SUPERFLAT("SUPERFLAT", new VariantNames[]{ VOID_WORLD, VOID_ISLAND }, WORLD),
+    SKYGRID("SKYGRID", new SkyGrid(), new VariantNames[]{ VOID_WORLD, VOID_ISLAND, SUPERFLAT }, WORLD),
+    MONOBLOCK("MONOBLOCK", new VariantNames[]{ NO_RECIPE_ADDITIONS }, WORLD),
+    CRIMSON_APOCALYPSE("CRIMSON_APOCALYPSE", new CrimsonApocalypse(), DIFFICULTY),
 
     // full variants
     // i.e. defines both world type and recipes
     // unlikely to be compatible with each other
     // I swear to god DO NOT NEST COMPOSITES
-    NORMAL("NORMAL", true, new VariantNames[] {}, new VariantNames[] {}), // does nothing
+    NORMAL("NORMAL", true, new VariantNames[] {}, new VariantNames[] {}, ALL), // does nothing
 
     GARDEN_OF_GRIND("GARDEN_OF_GRIND", new GardenOfGrind(),
-        new VariantNames[] { VOID_WORLD, NO_RECIPE_ADDITIONS, NO_ROCKET }, new VariantNames[] { SUPERFLAT }),
+        new VariantNames[] { VOID_WORLD, NO_RECIPE_ADDITIONS, NO_ROCKET }, new VariantNames[] { SUPERFLAT }, WORLD),
 
-    SKYBLOCK("SKYBLOCK", new Skyblock(), new VariantNames[] { VOID_WORLD, VOID_ISLAND },
-        new VariantNames[] { NO_RECIPE_ADDITIONS, SUPERFLAT }),
+    SKYBLOCK("SKYBLOCK", true, new VariantNames[] { VOID_WORLD, VOID_ISLAND },
+        new VariantNames[] { NO_RECIPE_ADDITIONS, SUPERFLAT }, WORLD),
     // only OW is void, w/ sky island
     // if you want Skyblock with no recipe additions, do Garden of Grind + Void Island.
     DIMLOCKED("DIMLOCKED", new DimLocked(), new VariantNames[] { CUSTOM_DIM_START, NO_ROCKET },
-        new VariantNames[] { NO_RECIPE_ADDITIONS }),
+        new VariantNames[] { NO_RECIPE_ADDITIONS }, WORLD),
 
-    ARCADE("ARCADE", new Arcade(), new VariantNames[] { INFINITE_POWER, WIRELESS }, new VariantNames[] {})
+    ARCADE("ARCADE", new Arcade(), new VariantNames[] { INFINITE_POWER, WIRELESS }, new VariantNames[] {}, MISC)
 
     ;
     // spotless:on
 
     public final String id;
+    public final Set<VariantCategory> categories = EnumSet.noneOf(VariantCategory.class);
     public final boolean compositionVariant; // is it made of several modifications
     public final Set<VariantNames> incompatible = new HashSet<>();
     public final Set<VariantNames> composedOf = new HashSet<>();
@@ -100,19 +109,22 @@ public enum VariantNames {
         allVariantIDs = allVariants.keySet();
     }
 
-    VariantNames(String id) {
+    VariantNames(String id, VariantCategory... categories) {
         this.id = id;
+        Collections.addAll(this.categories, categories);
         this.compositionVariant = false;
     }
 
-    VariantNames(String id, VariantLoader loaderClass) {
+    VariantNames(String id, VariantLoader loaderClass, VariantCategory... categories) {
         this.loaderClass = loaderClass;
         this.id = id;
+        Collections.addAll(this.categories, categories);
         this.compositionVariant = false;
     }
 
-    VariantNames(String id, VariantNames[] incompatible) {
+    VariantNames(String id, VariantNames[] incompatible, VariantCategory... categories) {
         this.id = id;
+        Collections.addAll(this.categories, categories);
         this.compositionVariant = false;
         if (incompatible.length != 0) {
             this.incompatible.addAll(Arrays.asList(incompatible));
@@ -122,8 +134,10 @@ public enum VariantNames {
         }
     }
 
-    VariantNames(String id, boolean compositionVariant, VariantNames[] composedOf, VariantNames[] incompatible) {
+    VariantNames(String id, boolean compositionVariant, VariantNames[] composedOf, VariantNames[] incompatible,
+        VariantCategory... categories) {
         this.id = id;
+        Collections.addAll(this.categories, categories);
         this.compositionVariant = compositionVariant;
 
         if (incompatible.length != 0) {
@@ -144,15 +158,16 @@ public enum VariantNames {
         }
     }
 
-    VariantNames(String id, VariantLoader loaderClass, VariantNames[] incompatible) {
-        this(id, incompatible);
+    VariantNames(String id, VariantLoader loaderClass, VariantNames[] incompatible, VariantCategory... categories) {
+        this(id, incompatible, categories);
         if (loaderClass != null) {
             this.loaderClass = loaderClass;
         }
     }
 
-    VariantNames(String id, VariantLoader loaderClass, VariantNames[] composedOf, VariantNames[] incompatible) {
-        this(id, true, composedOf, incompatible);
+    VariantNames(String id, VariantLoader loaderClass, VariantNames[] composedOf, VariantNames[] incompatible,
+        VariantCategory... categories) {
+        this(id, true, composedOf, incompatible, categories);
         if (loaderClass != null) {
             this.loaderClass = loaderClass;
         }
@@ -199,7 +214,9 @@ public enum VariantNames {
         return StatCollector.translateToLocal("variants." + ID + ".name");
     }
 
-    // does the id match a variant's id
+    /**
+     * Checks for a Variant matching any of the given id's
+     */
     public static boolean contains(String... id) {
         for (String s : id) {
             if (allVariants.containsKey(s)) return true;
@@ -207,7 +224,9 @@ public enum VariantNames {
         return false;
     }
 
-    // does the id match an active variant's id
+    /**
+     * Checks for an active Variant matching any of the given id's
+     */
     public static boolean activeContains(String... id) {
         Set<String> active = getActiveVariantNames();
         for (String s : id) {
