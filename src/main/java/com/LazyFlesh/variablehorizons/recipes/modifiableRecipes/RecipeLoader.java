@@ -5,11 +5,13 @@ import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.Assem
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.AssemblyLine;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.Autoclave;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.CAL;
+import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.Centrifuge;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.CircuitAssembler;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.CoAL;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.EIC;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.ManufacturingTable;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.NAC;
+import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.RockBreaker;
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 public class RecipeLoader implements Runnable {
@@ -39,6 +41,8 @@ public class RecipeLoader implements Runnable {
         new EIC().run();
         new NAC().run();
         new ManufacturingTable().run();
+        new Centrifuge().run();
+        new RockBreaker().run();
 
         // new Examples().run();
     }

@@ -1,7 +1,6 @@
 package com.LazyFlesh.variablehorizons.variants.invasive;
 
 import com.LazyFlesh.variablehorizons.Config.SkyblockConfig;
-import com.LazyFlesh.variablehorizons.util.variantRecipeAdder;
 import com.LazyFlesh.variablehorizons.variants.VariantLoader;
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
@@ -23,6 +22,6 @@ public class Skyblock extends VariantLoader {
 
     @Override
     public void variantRecipes(VariantNames... activeVariants) {
-        variantRecipeAdder.skyblockRecipes();
+        // recipes added in recipeMaps.RockBreaker and recipeMaps.Centrifuge
     }
 }
