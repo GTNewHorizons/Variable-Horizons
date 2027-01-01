@@ -22,7 +22,6 @@ import com.LazyFlesh.variablehorizons.variants.invasive.DiffDimStart;
 import com.LazyFlesh.variablehorizons.variants.invasive.DimLocked;
 import com.LazyFlesh.variablehorizons.variants.invasive.GardenOfGrind;
 import com.LazyFlesh.variablehorizons.variants.invasive.SkyGrid;
-import com.LazyFlesh.variablehorizons.variants.invasive.Skyblock;
 import com.LazyFlesh.variablehorizons.variants.invasive.VoidIsland;
 import com.LazyFlesh.variablehorizons.variants.invasive.VoidWorld;
 import com.LazyFlesh.variablehorizons.variants.runtime.AlteredRecipeTime;
