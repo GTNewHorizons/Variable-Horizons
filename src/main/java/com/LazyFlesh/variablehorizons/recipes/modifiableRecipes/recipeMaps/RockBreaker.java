@@ -10,6 +10,7 @@ import net.minecraft.init.Blocks;
 
 import com.LazyFlesh.variablehorizons.util.recipeBuilder.RecipeDraft;
 import com.LazyFlesh.variablehorizons.util.recipeBuilder.RecipeModifiers;
+import com.LazyFlesh.variablehorizons.variants.VariantNames;
 
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.Mods;
@@ -27,7 +28,7 @@ public class RockBreaker implements Runnable {
     }
 
     private static void skyblockRecipes() {
-        if (Mods.AppliedEnergistics2.isModLoaded()) {
+        if (Mods.AppliedEnergistics2.isModLoaded() && VariantNames.activeContains(SKYBLOCK.id)) {
             RecipeModifiers.defineBase(
                 "rockbreaker/skyblock/skystone",
                 () -> RecipeDraft.of(multiblockRockBreakerRecipes)
