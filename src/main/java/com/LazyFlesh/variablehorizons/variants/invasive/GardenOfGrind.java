@@ -26,7 +26,11 @@ public class GardenOfGrind extends VariantLoader {
 
     @Override
     public void variantRecipes(VariantNames... activeVariants) {
-        // no recipes to add (travel to dimensions is not restricted)
-        // maybe chaos shard, but there's a command to turn on chaos islands back on when you get around to it.
+        // replace olivine dust -> olivine gem in asbestos recipe
+        // (done in com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.Autoclave)
+
+        // maybe add recipe for chaos shard, but there's a command to turn chaos islands
+        // back on when you get around to it.
+
     }
 }
