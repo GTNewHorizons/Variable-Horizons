@@ -452,18 +452,20 @@ public class VariantGuiMain extends GuiScreen {
                 },
                 StatCollector.translateToLocal("variantgui.recipetimefield.tooltip"),
                 StatCollector.translateToLocal("variantgui.recipetimefield.label")));
-        textFieldEntries.add(
-            makeTextField(
-                Collections.singletonList(VariantNames.ALTERED_EFFICIENCY),
-                decimalFilter,
-                () -> String.valueOf(GeneralConfig.efficiencyMultiplier),
-                text -> {
-                    try {
-                        GeneralConfig.efficiencyMultiplier = Float.parseFloat(text);
-                    } catch (NumberFormatException ignored) {}
-                },
-                StatCollector.translateToLocal("variantgui.efficiencyfield.tooltip"),
-                StatCollector.translateToLocal("variantgui.efficiencyfield.label")));
+        /*
+         * textFieldEntries.add(
+         * makeTextField(
+         * Collections.singletonList(VariantNames.ALTERED_EFFICIENCY),
+         * decimalFilter,
+         * () -> String.valueOf(GeneralConfig.efficiencyMultiplier),
+         * text -> {
+         * try {
+         * GeneralConfig.efficiencyMultiplier = Float.parseFloat(text);
+         * } catch (NumberFormatException ignored) {}
+         * },
+         * StatCollector.translateToLocal("variantgui.efficiencyfield.tooltip"),
+         * StatCollector.translateToLocal("variantgui.efficiencyfield.label")));
+         */
         textFieldEntries.add(
             makeTextField(
                 Collections.singletonList(VariantNames.MONOBLOCK),
@@ -1076,18 +1078,20 @@ public class VariantGuiMain extends GuiScreen {
     }
 
     private void drawDetailsContent(VariantNames selectedVariant, int panelX, int panelY, int wrapWidth) {
-        ResourceLocation icon = getVariantIcon(selectedVariant.id);
-        this.mc.getTextureManager()
-            .bindTexture(icon);
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        // is actually drawScaledCustomSizeModalRect I think
-        func_152125_a(panelX, panelY, 0, 0, 256, 256, ICON_SIZE, ICON_SIZE, 256, 256);
+        // icons disabled for now until we get non-placeholder ones
+        /*
+         * ResourceLocation icon = getVariantIcon(selectedVariant.id);
+         * this.mc.getTextureManager()
+         * .bindTexture(icon);
+         * GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+         * // is actually drawScaledCustomSizeModalRect I think
+         * func_152125_a(panelX, panelY, 0, 0, 256, 256, ICON_SIZE, ICON_SIZE, 256, 256);
+         */
 
-        int textX = panelX + ICON_SIZE + PADDING;
         this.drawString(
             this.fontRendererObj,
             VariantNames.getTranslatedVariantName(selectedVariant),
-            textX,
+            panelX,
             panelY + (ICON_SIZE - fontRendererObj.FONT_HEIGHT) / 2,
             0xFFFFFF);
 
