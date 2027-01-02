@@ -1571,5 +1571,60 @@ public class AssemblyLine implements Runnable {
                 d.itemIn()
                     .addFirst(GregtechItemList.FusionComputer_UV2.get(1));
             });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/qft_shielding_cosmic",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(GregtechItemList.NeutronShieldingCore.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/qft_shielding_infinity",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(GregtechItemList.CosmicFabricShieldingCore.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/qft_shielding_spacetime",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(GregtechItemList.InfinityInfusedShieldingCore.get(1));
+            });
+
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/qft_manipulator_cosmic",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(GregtechItemList.NeutronPulseManipulator.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/qft_manipulator_infinity",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(GregtechItemList.CosmicFabricManipulator.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/qft_manipulator_spacetime",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(GregtechItemList.InfinityInfusedManipulator.get(1));
+            });
     }
 }
