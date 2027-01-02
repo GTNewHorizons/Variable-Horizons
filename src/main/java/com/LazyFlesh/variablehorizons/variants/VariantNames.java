@@ -57,7 +57,7 @@ public enum VariantNames {
     SKYGRID("SKYGRID", new SkyGrid(), new VariantNames[]{ VOID_WORLD, VOID_ISLAND, SUPERFLAT }, WORLD),
     MONOBLOCK("MONOBLOCK", new VariantNames[]{ NO_RECIPE_ADDITIONS }, WORLD),
     CRIMSON_APOCALYPSE("CRIMSON_APOCALYPSE", new CrimsonApocalypse(), DIFFICULTY),
-    RECURSION_SQUARED("RECURSION_SQUARED"),
+    RECURSION_SQUARED("RECURSION_SQUARED", RECIPES),
 
     // full variants
     // i.e. defines both world type and recipes
