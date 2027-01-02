@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
@@ -31,6 +32,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
 import com.LazyFlesh.variablehorizons.Config.MobConfig;
+import com.LazyFlesh.variablehorizons.variants.VariantCategory;
 import com.LazyFlesh.variablehorizons.variants.VariantLoader;
 import com.LazyFlesh.variablehorizons.variants.VariantNames;
 import com.LazyFlesh.variablehorizons.variants.runtime.CrimsonApocalypse;
@@ -54,6 +56,8 @@ public class VariantGuiMain extends GuiScreen {
     private static final int ICON_SIZE = 32;
     private static final int ICON_TO_DESC_GAP = 40;
     private static final int DESC_TO_FIELD_GAP = 8;
+    private static final int CATEGORY_BUTTON_ID = 8500;
+    private static final int CATEGORY_BUTTON_SIZE = 20;
 
     private static final Set<VariantNames> fullVariants = VariantNames.allCompositionVariants;
     private static final Set<VariantNames> subVariants = VariantNames.allSubVariants;
@@ -64,6 +68,8 @@ public class VariantGuiMain extends GuiScreen {
     private VariantList optionList;
     private DetailsPanel detailsPanel;
     private GuiTextField searchField;
+    private GuiCategoryButton categoryButton;
+    private VariantCategory selectedCategory = VariantCategory.ALL;
     private Set<String> activeVariantsCache = new HashSet<>();
     private final List<VariantNames> filteredVariants = new ArrayList<>();
     private final Map<String, ResourceLocation> iconCache = new HashMap<>();
@@ -237,13 +243,27 @@ public class VariantGuiMain extends GuiScreen {
         return showingFullVariants ? fullVariants : subVariants;
     }
 
+    private void cycleCategory(int direction) {
+        VariantCategory[] categories = VariantCategory.values();
+        int index = Math.floorMod(selectedCategory.ordinal() + direction, categories.length);
+
+        selectedCategory = categories[index];
+        categoryButton.category = selectedCategory;
+        refreshFilteredVariants();
+        optionList.scrollBy(-optionList.getAmountScrolled());
+    }
+
     private void refreshFilteredVariants() {
+        VariantNames previousSelection = getSelectedVariant();
         String query = searchField.getText()
             .trim()
             .toLowerCase();
         filteredVariants.clear();
 
         for (VariantNames variant : getActiveVariantList()) {
+            if (!selectedCategory.contains(variant)) {
+                continue;
+            }
             if (query.isEmpty()) {
                 filteredVariants.add(variant);
                 continue;
@@ -259,9 +279,8 @@ public class VariantGuiMain extends GuiScreen {
         // Variants are ordered based on their order in the VariantNames enum
         filteredVariants.sort(Comparator.comparingInt(Enum::ordinal));
 
-        if (selectedIndex >= filteredVariants.size()) {
-            selectedIndex = -1;
-        }
+        // Keep the same variant selected, or nothing if it has been filtered out
+        selectedIndex = filteredVariants.indexOf(previousSelection);
         updateBottomButtons();
     }
 
@@ -320,6 +339,13 @@ public class VariantGuiMain extends GuiScreen {
                 20,
                 showingFullVariants ? StatCollector.translateToLocal("variantgui.showsub")
                     : StatCollector.translateToLocal("variantgui.showfull")));
+
+        categoryButton = new GuiCategoryButton(
+            CATEGORY_BUTTON_ID,
+            SIDEBAR_WIDTH - CATEGORY_BUTTON_SIZE,
+            this.height - 77,
+            selectedCategory);
+        this.buttonList.add(categoryButton);
 
         checkboxEntries.clear();
         checkboxEntries.add(
@@ -426,18 +452,20 @@ public class VariantGuiMain extends GuiScreen {
                 },
                 StatCollector.translateToLocal("variantgui.recipetimefield.tooltip"),
                 StatCollector.translateToLocal("variantgui.recipetimefield.label")));
-        textFieldEntries.add(
-            makeTextField(
-                Collections.singletonList(VariantNames.ALTERED_EFFICIENCY),
-                decimalFilter,
-                () -> String.valueOf(GeneralConfig.efficiencyMultiplier),
-                text -> {
-                    try {
-                        GeneralConfig.efficiencyMultiplier = Float.parseFloat(text);
-                    } catch (NumberFormatException ignored) {}
-                },
-                StatCollector.translateToLocal("variantgui.efficiencyfield.tooltip"),
-                StatCollector.translateToLocal("variantgui.efficiencyfield.label")));
+        /*
+         * textFieldEntries.add(
+         * makeTextField(
+         * Collections.singletonList(VariantNames.ALTERED_EFFICIENCY),
+         * decimalFilter,
+         * () -> String.valueOf(GeneralConfig.efficiencyMultiplier),
+         * text -> {
+         * try {
+         * GeneralConfig.efficiencyMultiplier = Float.parseFloat(text);
+         * } catch (NumberFormatException ignored) {}
+         * },
+         * StatCollector.translateToLocal("variantgui.efficiencyfield.tooltip"),
+         * StatCollector.translateToLocal("variantgui.efficiencyfield.label")));
+         */
         textFieldEntries.add(
             makeTextField(
                 Collections.singletonList(VariantNames.MONOBLOCK),
@@ -656,7 +684,12 @@ public class VariantGuiMain extends GuiScreen {
                     0,
                     this::switchCrimsonApocalypsePreset),
                 Collections.singletonList(VariantNames.CRIMSON_APOCALYPSE)));
-        this.searchField = new GuiTextField(this.fontRendererObj, PADDING, 14, SIDEBAR_WIDTH - PADDING - 4, 16);
+        this.searchField = new GuiTextField(
+            this.fontRendererObj,
+            PADDING + 1,
+            this.height - 75,
+            SIDEBAR_WIDTH - CATEGORY_BUTTON_SIZE - PADDING - 5,
+            16);
         this.searchField.setMaxStringLength(64);
         this.searchField.setFocused(true);
         this.optionList = new VariantList();
@@ -775,6 +808,8 @@ public class VariantGuiMain extends GuiScreen {
                 : StatCollector.translateToLocal("variantgui.showfull");
             refreshFilteredVariants();
             syncTextFields(VariantNames.NORMAL);
+        } else if (button.id == CATEGORY_BUTTON_ID) {
+            cycleCategory(1);
         } else {
             for (CheckboxEntry entry : checkboxEntries) {
                 if (button.id == entry.checkbox.id) {
@@ -837,6 +872,13 @@ public class VariantGuiMain extends GuiScreen {
     protected void mouseClicked(int mouseX, int mouseY, int mouseButton) {
         super.mouseClicked(mouseX, mouseY, mouseButton);
         searchField.mouseClicked(mouseX, mouseY, mouseButton);
+        // Right click handling
+        if (mouseButton == 1 && categoryButton.mousePressed(this.mc, mouseX, mouseY)) {
+            // Play button click sound
+            categoryButton.func_146113_a(this.mc.getSoundHandler());
+            cycleCategory(-1);
+            return;
+        }
 
         VariantNames selected = getSelectedVariant();
         if (selected == null) return;
@@ -914,6 +956,15 @@ public class VariantGuiMain extends GuiScreen {
         }
 
         super.drawScreen(mouseX, mouseY, partialTicks);
+        if (categoryButton.isHovered(mouseX, mouseY)) {
+            this.drawHoveringText(
+                Collections.singletonList(StatCollector.translateToLocal(selectedCategory.getTranslationKey())),
+                mouseX,
+                mouseY,
+                this.fontRendererObj);
+            GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+            GL11.glDisable(GL11.GL_LIGHTING);
+        }
     }
 
     private ResourceLocation getVariantIcon(String variantId) {
@@ -1027,18 +1078,20 @@ public class VariantGuiMain extends GuiScreen {
     }
 
     private void drawDetailsContent(VariantNames selectedVariant, int panelX, int panelY, int wrapWidth) {
-        ResourceLocation icon = getVariantIcon(selectedVariant.id);
-        this.mc.getTextureManager()
-            .bindTexture(icon);
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        // is actually drawScaledCustomSizeModalRect I think
-        func_152125_a(panelX, panelY, 0, 0, 256, 256, ICON_SIZE, ICON_SIZE, 256, 256);
+        // icons disabled for now until we get non-placeholder ones
+        /*
+         * ResourceLocation icon = getVariantIcon(selectedVariant.id);
+         * this.mc.getTextureManager()
+         * .bindTexture(icon);
+         * GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+         * // is actually drawScaledCustomSizeModalRect I think
+         * func_152125_a(panelX, panelY, 0, 0, 256, 256, ICON_SIZE, ICON_SIZE, 256, 256);
+         */
 
-        int textX = panelX + ICON_SIZE + PADDING;
         this.drawString(
             this.fontRendererObj,
             VariantNames.getTranslatedVariantName(selectedVariant),
-            textX,
+            panelX,
             panelY + (ICON_SIZE - fontRendererObj.FONT_HEIGHT) / 2,
             0xFFFFFF);
 
@@ -1058,7 +1111,7 @@ public class VariantGuiMain extends GuiScreen {
                 SIDEBAR_WIDTH,
                 VariantGuiMain.this.height,
                 32,
-                VariantGuiMain.this.height - 60,
+                VariantGuiMain.this.height - 80,
                 20);
             this.setSlotXBoundsFromLeft(0);
         }
@@ -1106,7 +1159,8 @@ public class VariantGuiMain extends GuiScreen {
             int yOffset = y + (slotHeight - VariantGuiMain.this.fontRendererObj.FONT_HEIGHT) / 2;
 
             int color;
-            if (activeVariantsCache.contains(selectedVariantID)) {
+            if (activeVariantsCache.contains(selectedVariantID)
+                || Objects.equals(selectedVariantID, VariantNames.NORMAL.id)) {
                 color = 0x45f542;
             } else if (isIncompatibleWithActive(selectedVariant)) {
                 color = 0xFF5555;
@@ -1149,6 +1203,36 @@ public class VariantGuiMain extends GuiScreen {
                 return true;
             }
             return false;
+        }
+    }
+
+    private static class GuiCategoryButton extends GuiButton {
+
+        private VariantCategory category;
+
+        GuiCategoryButton(int id, int x, int y, VariantCategory category) {
+            super(id, x, y, CATEGORY_BUTTON_SIZE, CATEGORY_BUTTON_SIZE, "");
+            this.category = category;
+        }
+
+        boolean isHovered(int mouseX, int mouseY) {
+            return mouseX >= xPosition && mouseX < xPosition + width
+                && mouseY >= yPosition
+                && mouseY < yPosition + height;
+        }
+
+        @Override
+        public void drawButton(Minecraft mc, int mouseX, int mouseY) {
+            super.drawButton(mc, mouseX, mouseY);
+            if (!this.visible) {
+                return;
+            }
+
+            mc.getTextureManager()
+                .bindTexture(category.icon);
+            GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+            // Draws the whole texture into 16x16, whatever its real resolution is
+            func_146110_a(xPosition + 2, yPosition + 2, 0, 0, 16, 16, 16, 16);
         }
     }
 
