@@ -1599,7 +1599,6 @@ public class AssemblyLine implements Runnable {
                     .addFirst(GregtechItemList.InfinityInfusedShieldingCore.get(1));
             });
 
-
         RecipeModifiers.modifyAssemblyLine(
             "assemblyLine/qft_manipulator_cosmic",
             VariantNames.RECURSION_SQUARED,

@@ -4,6 +4,7 @@ import com.LazyFlesh.variablehorizons.Config.GeneralConfig;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.Assembler;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.AssemblyLine;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.Autoclave;
+import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.BEC;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.CAL;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.CircuitAssembler;
 import com.LazyFlesh.variablehorizons.recipes.modifiableRecipes.recipeMaps.CoAL;
@@ -34,6 +35,7 @@ public class RecipeLoader implements Runnable {
         new Assembler().run();
         new AssemblyLine().run();
         new Autoclave().run();
+        new BEC().run();
         new CAL().run();
         new CircuitAssembler().run();
         new CoAL().run();
