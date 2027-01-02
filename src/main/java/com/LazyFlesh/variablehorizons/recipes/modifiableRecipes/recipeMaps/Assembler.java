@@ -24,6 +24,11 @@ public class Assembler implements Runnable {
         ItemList.Electric_Pump_LuV.get(1), ItemList.Electric_Pump_ZPM.get(1), ItemList.Electric_Pump_UV.get(1),
         ItemList.Electric_Pump_UHV.get(1), ItemList.Electric_Pump_UEV.get(1), ItemList.Electric_Pump_UIV.get(1),
         ItemList.Electric_Pump_UMV.get(1) };
+    private static final ItemStack[] QUAD_HATCHES = new ItemStack[] { ItemList.Hatch_Input_Multi_2x2_EV.get(1),
+        ItemList.Hatch_Input_Multi_2x2_IV.get(1), ItemList.Hatch_Input_Multi_2x2_LuV.get(1),
+        ItemList.Hatch_Input_Multi_2x2_ZPM.get(1), ItemList.Hatch_Input_Multi_2x2_UV.get(1),
+        ItemList.Hatch_Input_Multi_2x2_UHV.get(1), ItemList.Hatch_Input_Multi_2x2_UEV.get(1),
+        ItemList.Hatch_Input_Multi_2x2_UIV.get(1), ItemList.Hatch_Input_Multi_2x2_UMV.get(1) };
     private static final String[] TIER_NAMES = new String[] { "ulv", "lv", "mv", "hv", "ev", "iv", "luv", "zpm", "uv",
         "uhv", "uev", "uiv", "umv", "uxv", "max" };
     private static final Materials[] COIL_MATS = new Materials[] { Materials.Cupronickel, Materials.Kanthal,
@@ -1524,6 +1529,18 @@ public class Assembler implements Runnable {
                     });
             }
 
+        }
+
+        for (int i = 5; i < TIER_NAMES.length - 1; i++) {
+            int finalI = i;
+            RecipeModifiers.modify(
+                "assembler/" + TIER_NAMES[i] + "_quad_hatch",
+                VariantNames.RECURSION_SQUARED,
+                RecipePhase.STRUCTURE,
+                d -> {
+                    d.itemIn()
+                        .addFirst(QUAD_HATCHES[finalI - 5]);
+                });
         }
 
     }
