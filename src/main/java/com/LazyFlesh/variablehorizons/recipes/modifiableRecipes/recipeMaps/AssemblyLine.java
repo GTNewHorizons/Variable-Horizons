@@ -28,6 +28,7 @@ public class AssemblyLine implements Runnable {
         uxvParts();
         coils();
         energyAndDynamoHatches();
+        compressedBuses();
     }
 
     private static void circuitStuff() {
@@ -1399,6 +1400,135 @@ public class AssemblyLine implements Runnable {
             d -> {
                 d.itemIn()
                     .addFirst(ItemList.Hatch_Dynamo_UMV.get(1));
+            });
+    }
+
+    private static void compressedBuses() {
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_compressed_input_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedInputBusLuV.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/zpm_compressed_output_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedOutputBusLuV.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_compressed_input_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedInputBusZPM.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/uv_compressed_output_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedOutputBusZPM.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_compressed_input_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedInputBusUV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uhv_compressed_output_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedOutputBusUV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_compressed_input_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedInputBusUHV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uev_compressed_output_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedOutputBusUHV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_compressed_input_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedInputBusUEV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uiv_compressed_output_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedOutputBusUEV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_compressed_input_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedInputBusUIV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/umv_compressed_output_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedOutputBusUIV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_compressed_input_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedInputBusUMV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/uxv_compressed_output_bus",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.CompressedOutputBusUMV.get(1));
             });
     }
 }
