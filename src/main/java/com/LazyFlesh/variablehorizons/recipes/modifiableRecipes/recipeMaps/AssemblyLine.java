@@ -11,6 +11,7 @@ import com.LazyFlesh.variablehorizons.variants.VariantNames;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
+import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 
 public class AssemblyLine implements Runnable {
 
@@ -29,6 +30,7 @@ public class AssemblyLine implements Runnable {
         coils();
         energyAndDynamoHatches();
         compressedBuses();
+        misc();
     }
 
     private static void circuitStuff() {
@@ -1529,6 +1531,45 @@ public class AssemblyLine implements Runnable {
             d -> {
                 d.itemIn()
                     .addFirst(ItemList.CompressedOutputBusUMV.get(1));
+            });
+    }
+
+    private static void misc() {
+
+        RecipeModifiers.modify(
+            "assemblyLine/fusion_controller_2",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.FusionComputer_LuV.get(1));
+            });
+
+        RecipeModifiers.modify(
+            "assemblyLine/fusion_controller_3",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.FusionComputer_ZPMV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/fusion_controller_4",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(ItemList.FusionComputer_UV.get(1));
+            });
+
+        RecipeModifiers.modifyAssemblyLine(
+            "assemblyLine/fusion_controller_5",
+            VariantNames.RECURSION_SQUARED,
+            RecipePhase.STRUCTURE,
+            d -> {
+                d.itemIn()
+                    .addFirst(GregtechItemList.FusionComputer_UV2.get(1));
             });
     }
 }
